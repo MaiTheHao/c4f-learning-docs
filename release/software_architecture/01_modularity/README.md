@@ -9,13 +9,13 @@
 
 ## Abstract
 
-**Modularity** là nguyên lý nền tảng giúp kiểm soát tính hỗn loạn (entropy) trong các hệ thống phần mềm phức tạp thông qua việc thiết lập ranh giới đóng gói logic rõ ràng giữa các thành phần mã nguồn. Mặc dù lợi ích của việc chia nhỏ hệ thống thường được ca ngợi, chìa khóa thực chất nằm ở việc làm chủ điểm cân bằng về **Granularity** nhằm ngăn chặn các phản mẫu cấu trúc nguy hiểm. Để biến trực giác thiết kế thành các quyết định kỹ thuật định lượng và nhất quán, cuốn sách *Fundamentals of Software Architecture: Second Edition* cung cấp ba trụ cột đo lường cốt lõi: tối đa hóa sự tập trung trách nhiệm nội bộ (**Cohesion**), giảm thiểu mức độ phụ thuộc lan truyền giữa các mô-đun (**Coupling**), và nhận diện bản chất ràng buộc mã nguồn để tối ưu hóa vị trí cùng mức độ gắn kết (**Connascence**).
+**Modularity** là nguyên lý nền tảng giúp kiểm soát **entropy** trong các hệ thống phần mềm phức tạp thông qua việc thiết lập ranh giới đóng gói logic rõ ràng giữa các thành phần mã nguồn. Tài liệu trong nhánh này định nghĩa Modularity qua bốn lăng kính bổ trợ: nguyên lý tổ chức của Richards & Ford, đơn vị phát triển và triển khai độc lập của *Clean Architecture*, ranh giới API sạch của *Continuous Delivery*, và phân tách mối quan tâm đo lường được từ các nghiên cứu thực nghiệm. Từ nền tảng đó, nội dung tách bạch Modularity khỏi **Granularity** để chỉ ra vì sao chia nhỏ hơn không đồng nghĩa với tốt hơn, rồi định lượng cấu trúc bằng ba trụ cột **Cohesion**, **Coupling**, **Connascence**. Connascence được phân tích sâu bằng các quy tắc Degree và Locality của Jim Weirich, biến mục tiêu **Loose Coupling** từ khẩu hiệu thành chuỗi hành động refactor cụ thể.
 
 ---
 
 ## Danh mục Tài liệu
 
-1. **[01. Bản chất Modularity & Khung Đo lường](01_introduction.md)**: Định nghĩa nền tảng về Modularity, sự khác biệt giữa Modularity và Granularity, cùng ba trụ cột đo lường do Mark Richards & Neal Ford hệ thống hóa.
+1. **[01. Bản chất Modularity & Khung Đo lường](01_introduction.md)**: Định nghĩa Modularity qua bốn lăng kính bổ trợ, ranh giới logic so với vật lý, sự khác biệt giữa Modularity và Granularity, cùng ba trụ cột đo lường Cohesion, Coupling, Connascence và các quy tắc refactor Connascence theo độ mạnh cùng khoảng cách.
 
 ---
 

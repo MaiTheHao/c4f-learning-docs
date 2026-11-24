@@ -698,7 +698,7 @@ window.DOCS_MANIFEST = [
   },
   {
     "path": "release/software_architecture/01_modularity/01_introduction.md",
-    "title": "Modularity Trong Kiến Trúc Phần Mềm",
+    "title": "Modularity Trong Kiến trúc Phần mềm",
     "category": "release",
     "folder": "release/software_architecture/01_modularity"
   },
