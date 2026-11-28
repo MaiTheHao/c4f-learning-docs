@@ -98,3 +98,13 @@ graph LR
 
 ---
 [← Quay lại mục lục SOLID](README.md)
+
+## Bonus:
+
+Nguyên tắc Thay thế Liskov, viết tắt là LSP, bắt nguồn từ định nghĩa nổi tiếng của Barbara Liskov năm 1988 về kiểu con, và có thể phát biểu ngắn gọn rằng để xây dựng những hệ thống phần mềm từ các thành phần có thể hoán đổi cho nhau, thì các thành phần ấy phải tuân thủ một hợp đồng cho phép chúng được thay thế lẫn nhau. Cụ thể hơn, trong lý thuyết đối tượng, nguyên tắc này nói rằng bất kỳ tính chất nào đúng với các đối tượng thuộc một kiểu T thì cũng phải đúng với các đối tượng thuộc bất kỳ kiểu con nào của T. Nói cách khác, một phương thức không có tác dụng phụ ở lớp cơ sở thì cũng phải không có tác dụng phụ ở lớp dẫn xuất, và một phương thức ném ra ngoại lệ E ở lớp cơ sở thì ở lớp dẫn xuất chỉ được phép ném ra ngoại lệ kiểu E hoặc các kiểu con của E mà thôi.
+
+Về động lực tồn tại, LSP xuất phát từ lý thuyết kiểu dữ liệu của Barbara Liskov và Jeannette Wing, nhằm giải quyết bài toán đảm bảo tính nhất quán về hành vi khi áp dụng kế thừa hoặc triển khai giao diện. Nếu các đối tượng kiểu con không thể thay thế hoàn toàn cho các đối tượng kiểu cha mà vẫn giữ nguyên tính đúng đắn của chương trình, thì mã lệnh ở bên gọi sẽ bị ô nhiễm bởi hàng loạt câu lệnh kiểm tra kiểu dữ liệu cụ thể, chẳng hạn như những cấu trúc if else kiểm tra loại đối tượng, và điều đó làm sụp đổ tính mô-đun cùng khả năng mở rộng của toàn hệ thống.
+
+Về cách ứng dụng, LSP được áp dụng ở cấp độ lớp để hướng dẫn việc thiết kế quan hệ kế thừa đúng đắn, đảm bảo lớp con không phá vỡ hợp đồng hành vi, không thêm vào những ngoại lệ bất ngờ và không nới lỏng các điều kiện tiên quyết mà lớp cơ sở đã cam kết. Khi bước lên cấp độ kiến trúc, LSP mở rộng thành nguyên tắc cho phép thay thế linh hoạt các thành phần, các mô-đun hoặc các dịch vụ, miễn là chúng phản hồi chung một giao diện REST hay một hợp đồng kết nối, mà không làm thay đổi hành vi của toàn bộ hệ thống. Nguyên tắc này có thể và nên được mở rộng lên cấp độ kiến trúc, bởi vì chỉ một vi phạm đơn giản về khả năng thay thế cũng đủ khiến kiến trúc của một hệ thống bị ô nhiễm bởi một lượng đáng kể các cơ chế phụ trợ không cần thiết.
+
+Về những đánh đổi, việc áp dụng LSP yêu cầu phân tích hợp đồng và hành vi của đối tượng một cách khắt khe hơn, đôi khi buộc nhà phát triển phải loại bỏ những quan hệ kế thừa có vẻ tự nhiên về mặt ngữ nghĩa thực tế, chẳng hạn như trường hợp Hình vuông kế thừa Hình chữ nhật, để chuyển sang cấu trúc ủy nhiệm hoặc các giao diện trừu tượng độc lập.

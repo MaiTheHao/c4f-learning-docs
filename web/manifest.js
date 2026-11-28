@@ -175,6 +175,12 @@ window.DOCS_MANIFEST = [
     "folder": "release/design_patterns"
   },
   {
+    "path": "release/design_patterns/law_of_demeter.md",
+    "title": "Quy Tắc Demeter (Law of Demeter)",
+    "category": "release",
+    "folder": "release/design_patterns"
+  },
+  {
     "path": "release/design_patterns/behavioral/README.md",
     "title": "Behavioral Patterns (Nhóm mẫu hành vi)",
     "category": "release",

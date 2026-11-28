@@ -44,6 +44,7 @@ Tài liệu này là mục lục điều hướng tổng quan hệ thống hóa 
 - [L - Liskov Substitution Principle (LSP)](./solid/liskov_substitution_principle.md)
 - [I - Interface Segregation Principle (ISP)](./solid/interface_segregation_principle.md)
 - [D - Dependency Inversion Principle (DIP)](./solid/dependency_inversion_principle.md)
+- [Quy Tắc Demeter (Law of Demeter)](./law_of_demeter.md)
 
 </details>
 
