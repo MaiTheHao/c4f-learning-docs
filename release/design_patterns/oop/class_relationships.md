@@ -5,6 +5,7 @@
 - [Tổng Quan Các Mối Quan Hệ](#tổng-quan-các-mối-quan-hệ)
 - [Chi Tiết Các Dạng Quan Hệ](#chi-tiết-các-dạng-quan-hệ)
 - [Phân Biệt Is-A, Has-A và Can-Do](#phân-biệt-is-a-has-a-và-can-do)
+- [Liên quan](#liên-quan)
 
 ---
 
@@ -14,6 +15,7 @@ Trong thiết kế Hướng Đối Tượng, các lớp không hoạt động c�
 
 - **`High Cohesion` (Tính gắn kết cao)**: Mỗi lớp/module tập trung xử lý một trách nhiệm duy nhất và các thành phần bên trong có liên kết chặt chẽ với mục tiêu đó, giúp hệ thống dễ hiểu, dễ bảo trì và dễ kiểm thử.
 - **`Low Coupling` (Tính liên kết lỏng)**: Giảm thiểu tối đa sự phụ thuộc trực tiếp giữa các lớp. Thay đổi tại một lớp sẽ ít hoặc không gây ảnh hưởng chân dây chuyền tới các lớp khác, tăng tính linh hoạt và khả năng mở rộng.
+
 ---
 
 ## Chi Tiết Các Dạng Quan Hệ
@@ -222,5 +224,11 @@ Bảng so sánh tổng hợp các mối quan hệ giữa các lớp trong OOP:
 
 ---
 
-[← Quay lại README OOP](README.md)
+## Liên quan
+
+- [Tổng Quan OOP & Lịch Sử Paradigms](./overview.md) — cùng trục **ranh giới giữa các thực thể**: paradigm modular và OOP ra đời để đặt ranh giới đúng chỗ, còn bài này nói cách chọn dạng quan hệ cho từng ranh giới.
+
+---
+
+[← Back to README](README.md)
 

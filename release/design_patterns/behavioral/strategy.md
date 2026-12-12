@@ -13,11 +13,11 @@
 
 ## 1. Động lực và Ý đồ Thiết kế
 
-Mẫu thiết kế **Strategy** (còn được biết đến rộng rãi với tên gọi **Policy**) là một mẫu thiết kế thuộc nhóm hành vi (*Behavioral Pattern*) nhằm định nghĩa một họ các thuật toán, đóng gói từng thuật toán lại và giúp chúng có thể thay thế hoán đổi cho nhau một cách linh hoạt tại thời điểm thực thi (**Runtime**).
+Mẫu thiết kế **Strategy** (còn được biết đến rộng rãi với tên gọi **Policy**) là một mẫu thiết kế thuộc nhóm hành vi (*Behavioral Pattern*) nhằm định nghĩa một họ các thuật toán, đóng gói từng thuật toán lại và giúp chúng có thể thay thế hoán đổi cho nhau một cách linh hoạt tại **Runtime**.
 
 Trong thiết kế hướng đối tượng truyền thống, khi một lớp cần thực hiện một công việc theo nhiều phương pháp khác nhau (ví dụ: các giải thuật nén dữ liệu khác nhau, các cơ chế định tuyến mạng hay các giải pháp bố cục giao diện), lập trình viên thường có xu hướng sử dụng kế thừa để tạo ra các lớp con tương ứng.
 
-Tuy nhiên, cách tiếp cận này sẽ cố định (**hard-bind**) thuật toán vào bối cảnh ngay từ thời điểm biên dịch (**compile-time**), làm cho lớp bối cảnh trở nên cồng kềnh, khó bảo trì và không thể thay đổi hành vi một cách động tại thời điểm chạy (**runtime**).
+Tuy nhiên, cách tiếp cận này sẽ **hard-bind** thuật toán vào bối cảnh ngay từ **Compile-time**, làm cho lớp bối cảnh trở nên cồng kềnh, khó bảo trì và không thể thay đổi hành vi một cách động tại **Runtime**.
 
 Ý đồ cốt lõi của **Strategy** là:
 
@@ -29,7 +29,7 @@ Bằng cách áp dụng Strategy, chúng ta đóng gói khái niệm biến đ�
 
 ## 2. Cấu trúc và Thành phần Tham gia
 
-Mẫu thiết kế Strategy được cấu thành từ 3 thành phần chính phối hợp thông qua cơ chế ủy quyền (**Delegation**).
+Mẫu thiết kế Strategy được cấu thành từ 3 thành phần chính phối hợp thông qua **Delegation**.
 
 ### Kiến trúc Lớp và Cơ chế Ủy quyền (Class Diagram)
 
@@ -153,7 +153,7 @@ Strategy cho phép cung cấp các cài đặt khác nhau của cùng một hàn
 Trong các ngôn ngữ hỗ trợ lập trình hướng mẫu như C++, việc gọi hàm ảo qua con trỏ (`vtable lookup`) và chi phí cấp phát bộ nhớ heap cho nhiều đối tượng Strategy nhỏ lẻ có thể gây ảnh hưởng hiệu năng trong các hệ thống đòi hỏi độ trễ cực thấp.
 
 > [!TIP]
-> **Giải pháp tối ưu hóa:** Sử dụng **Templates** để liên kết tĩnh thuật toán vào `Context` tại thời điểm biên dịch (`Context<ConcreteStrategy>`). Cơ chế này loại bỏ hoàn toàn chi phí hàm ảo và không cần khai báo lớp trừu tượng; đổi lại, hệ thống sẽ mất đi khả năng hoán đổi thuật toán động tại runtime.
+> **Giải pháp tối ưu hóa:** Sử dụng **Templates** để liên kết tĩnh thuật toán vào `Context` tại thời điểm biên dịch (`Context<ConcreteStrategy>`). Cơ chế này loại bỏ hoàn toàn chi phí hàm ảo và không cần khai báo lớp trừu tượng; đổi lại, hệ thống sẽ mất đi khả năng hoán đổi thuật toán động tại **Runtime**.
 
 ---
 
@@ -183,9 +183,9 @@ graph LR
 
 | Tiêu chí | Strategy Pattern | State Pattern | Template Method Pattern |
 | :--- | :--- | :--- | :--- |
-| **Cơ chế cốt lõi** | Ủy quyền (**Delegation**) & Kết hợp (**Composition**). | Ủy quyền (**Delegation**) & Kết hợp (**Composition**). | Kế thừa lớp (**Class Inheritance**). |
-| **Phạm vi biến đổi** | Thay đổi **toàn bộ** thuật toán/chiến lược tại runtime. | Thay đổi **hành vi** tương ứng với trạng thái nội tại. | Thay đổi **một phần** các bước chi tiết; khung thuật toán cố định. |
-| **Mối quan hệ giữa các lớp con** | Hoàn toàn độc lập, không biết về sự hiện diện của nhau. | Có sự chuyển dịch phụ thuộc (**State Transition**) qua lại giữa các trạng thái. | Các lớp con không biết nhau; chỉ liên kết với lớp cha. |
+| **Cơ chế cốt lõi** | **Delegation** & **Composition**. | **Delegation** & **Composition**. | **Class Inheritance**. |
+| **Phạm vi biến đổi** | Thay đổi **toàn bộ** thuật toán/chiến lược tại **Runtime**. | Thay đổi **hành vi** tương ứng với trạng thái nội tại. | Thay đổi **một phần** các bước chi tiết; khung thuật toán cố định. |
+| **Mối quan hệ giữa các lớp con** | Hoàn toàn độc lập, không biết về sự hiện diện của nhau. | Có **State Transition** qua lại giữa các trạng thái. | Các lớp con không biết nhau; chỉ liên kết với lớp cha. |
 | **Chủ thể quyết định** | Được cấu hình tường minh bởi **Client**. | Thường do bản thân các lớp **State** hoặc **Context** tự quyết định chuyển đổi. | Cố định ở thời điểm biên dịch thông qua lớp con cụ thể. |
 
 ---
@@ -218,7 +218,7 @@ graph LR
 
 *   **Đảo ngược phụ thuộc (DIP):** Việc định nghĩa một giao diện ranh giới dịch vụ (`ServiceBoundary`) được gọi bởi Client/Interactor và được hiện thực hóa bởi các lớp dịch vụ cụ thể (`ServiceImpl`) chính là ứng dụng trực tiếp của Strategy.
 *   **Thiết lập điểm tiếp giáp (Seam):** Cơ chế này tạo ra một Seam bảo vệ bối cảnh nghiệp vụ lõi (Core Business Rules / Use Cases) hoàn toàn miễn nhiễm trước những biến đổi từ chi tiết ngoại vi (cơ sở dữ liệu, giao diện người dùng, nhà cung cấp dịch vụ bên thứ ba).
-*   **Tiền đề tiến hóa kiến trúc:** Cho phép kiến trúc sư giữ chi phí phát triển ban đầu ở mức tối thiểu nhưng vẫn chuẩn bị sẵn cấu trúc để nâng cấp lên một ranh giới kiến trúc toàn phần (**Full Boundary**) đắt đỏ hơn khi hệ thống mở rộng quy mô.
+*   **Tiền đề tiến hóa kiến trúc:** Cho phép kiến trúc sư giữ chi phí phát triển ban đầu ở mức tối thiểu nhưng vẫn chuẩn bị sẵn cấu trúc để nâng cấp lên một **Full Boundary** đắt đỏ hơn khi hệ thống mở rộng quy mô.
 
 ---
 [← Back to README](README.md)

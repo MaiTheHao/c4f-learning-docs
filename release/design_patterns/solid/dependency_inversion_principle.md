@@ -7,6 +7,10 @@
 - [Bản chất của việc phụ thuộc vào Abstraction](#bản-chất-của-việc-phụ-thuộc-vào-abstraction)
 - [Sơ đồ kiến trúc đảo ngược phụ thuộc](#sơ-đồ-kiến-trúc-đảo-ngược-phụ-thuộc)
 - [Lợi ích](#lợi-ích)
+- [Liên quan](#liên-quan)
+- [Bổ sung: Góc nhìn Kiến trúc](#bổ-sung-góc-nhìn-kiến-trúc)
+
+---
 
 ---
 
@@ -174,15 +178,17 @@ graph TD
 
 ## Liên quan
 
-*   [Polymorphism](../oop/polymorphism.md) — DIP và Polymorphism là cặp bài trùng: DIP đặt ra nguyên lý **phụ thuộc vào Abstraction**, Polymorphism cung cấp cơ chế runtime để Abstraction đó được thay thế bởi nhiều triển khai khác nhau.
+[Polymorphism](../oop/polymorphism.md) và DIP là cặp bài trùng: DIP đặt ra nguyên lý phụ thuộc vào Abstraction, còn Polymorphism cung cấp cơ chế **Runtime** để Abstraction đó được thay thế bởi nhiều triển khai khác nhau.
 
 ---
-[← Quay lại mục lục SOLID](README.md)
 
-## Bonus
+## Bổ sung: Góc nhìn Kiến trúc
 
 Nguyên tắc Đảo ngược Phụ thuộc, viết tắt là DIP, được xây dựng nhằm phá vỡ sự phụ thuộc cứng của các chính sách nghiệp vụ cấp cao vào những mô-đun thực thi chi tiết cấp thấp vốn dễ biến động. Trong các kiến trúc truyền thống, luồng điều khiển và chiều phụ thuộc mã nguồn thường trùng khớp với nhau, khiến cho các quy tắc nghiệp vụ cốt lõi bị ảnh hưởng trực tiếp mỗi khi các chi tiết hạ tầng như cơ sở dữ liệu, giao diện người dùng hay framework thay đổi. Chính vì thế, DIP khẳng định rằng mã nguồn cấp cao không được phép phụ thuộc vào mã nguồn cấp thấp, mà cả hai đều phải phụ thuộc vào sự trừu tượng.
 
 Về cách ứng dụng, DIP được triển khai bằng cách chèn các giao diện trừu tượng vào giữa các thành phần, giúp đảo ngược chiều phụ thuộc nguồn so với luồng điều khiển thông thường. Nguyên tắc này thúc đẩy việc áp dụng những mẫu thiết kế như Abstract Factory hoặc các framework Dependency Injection để bơm những đối tượng cụ thể vào ứng dụng tại thời điểm thực thi, qua đó tạo nên các ranh giới kiến trúc vững chắc.
 
 Về những đánh đổi, việc tạo ra các ranh giới trừu tượng sẽ làm gia tăng số lượng lớp giao diện, số lượng nhà máy và chi phí cấu hình luồng phụ thuộc. Đồng thời, hệ thống vẫn bắt buộc phải tồn tại một số thành phần cụ thể, chẳng hạn như mô-đun Main, để khởi tạo và gắn kết các phụ thuộc lại với nhau, và tại nơi đó thì vi phạm DIP không thể loại bỏ hoàn toàn mà chỉ có thể được gom cụm lại mà thôi.
+
+---
+[← Back to README](README.md)

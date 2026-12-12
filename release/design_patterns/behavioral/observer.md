@@ -13,7 +13,7 @@
 
 ## 1. Động lực và Ý đồ Thiết kế
 
-Mẫu thiết kế **Observer** (còn được biết đến với tên gọi **Dependents** hoặc **Publish-Subscribe**) là mẫu thiết kế thuộc nhóm hành vi (*Behavioral Pattern*) nhằm giải quyết bài toán duy trì tính nhất quán trạng thái giữa các đối tượng phân tán mà không tạo ra liên kết chặt chẽ (**Tight Coupling**).
+Mẫu thiết kế **Observer** (còn được biết đến với tên gọi **Dependents** hoặc **Publish-Subscribe**) là mẫu thiết kế thuộc nhóm hành vi (*Behavioral Pattern*) nhằm giải quyết bài toán duy trì tính nhất quán trạng thái giữa các đối tượng phân tán mà không tạo ra **Tight Coupling**.
 
 Trong kiến trúc phần mềm hướng đối tượng, việc phân rã hệ thống thành các lớp nhỏ độc lập thường dẫn đến thách thức: làm thế nào để đồng bộ trạng thái giữa các đối tượng liên quan mà không biến chúng thành một khối liên kết phụ thuộc cứng nhắc?
 
@@ -179,7 +179,7 @@ Trong các hệ thống lớn, một `Observer` có thể quan sát nhiều `Sub
 
 ### 3. Vấn đề Rò rỉ Bộ nhớ (The "Lapsed Listener" Problem)
 
-Trong các ngôn ngữ có bộ gom rác tự động (**Garbage Collector**) như Java hay C#, `Subject` duy trì một tham chiếu mạnh (**strong reference**) đến từng `Observer` trong danh sách đăng ký. Nếu đối tượng `Observer` kết thúc vòng đời nhưng không gọi `detach()`, nó sẽ không bao giờ được GC thu hồi, dẫn tới rò rỉ bộ nhớ nghiêm trọng.
+Trong các ngôn ngữ có **Garbage Collector** như Java hay C#, `Subject` duy trì một **Strong Reference** tới từng `Observer` trong danh sách đăng ký. Nếu đối tượng `Observer` kết thúc vòng đời nhưng không gọi `detach()`, nó sẽ không bao giờ được GC thu hồi, dẫn tới rò rỉ bộ nhớ nghiêm trọng.
 
 > [!WARNING]
 > **Khắc phục:** Luôn triển khai cơ chế hủy đăng ký rõ ràng trong các hook vòng đời (như `dispose()`, `close()`), hoặc sử dụng tham chiếu yếu (**WeakReference** / Weak Observer pattern) để cho phép GC tự động giải phóng đối tượng quan sát khi không còn nơi nào khác tham chiếu tới nó.
@@ -198,7 +198,7 @@ Thay vì xem Observer như một kỹ thuật cài đặt mã nguồn đơn thu�
 
 ### 2. Kiến trúc Xử lý Sự kiện Miền (Domain Events trong DDD)
 
-*   **Bối cảnh:** Trong kiến trúc hướng miền (**Domain-Driven Design**), khi một thực thể thay đổi trạng thái (ví dụ một đơn hàng chuyển sang trạng thái đã thanh toán), hệ thống cần kích hoạt hàng loạt nghiệp vụ liên quan như tạo hóa đơn, trừ kho, gửi email cho khách hàng, và ghi log kiểm toán.
+*   **Bối cảnh:** Trong **Domain-Driven Design**, khi một thực thể thay đổi trạng thái (ví dụ một đơn hàng chuyển sang trạng thái đã thanh toán), hệ thống cần kích hoạt hàng loạt nghiệp vụ liên quan như tạo hóa đơn, trừ kho, gửi email cho khách hàng, và ghi log kiểm toán.
 *   **Luồng tương tác:** Thực thể `Order` đóng vai trò là `Subject` phát ra sự kiện `OrderPaidEvent`. Bộ điều phối sự kiện tiếp nhận và chuyển giao tới các dịch vụ quan sát độc lập.
 
 ```mermaid
@@ -212,12 +212,12 @@ graph LR
     eventHub --> notificationService["Mail Service<br/>(Gửi biên nhận)"]
 ```
 
-*   **Giá trị kiến trúc:** Tuân thủ nguyên tắc đơn trách nhiệm (**Single Responsibility Principle**), giữ cho logic của đơn hàng không bị phình to bởi các tác vụ phụ trợ (**side-effects**).
+*   **Giá trị kiến trúc:** Tuân thủ **Single Responsibility Principle**, giữ cho logic của đơn hàng không bị phình to bởi các tác vụ phụ trợ (**side-effects**).
 
 ### 3. Mô hình Dòng phản ứng (Reactive Streams)
 
 *   **Bối cảnh:** Xử lý các luồng dữ liệu thời gian thực có thông lượng biến thiên liên tục (như dữ liệu cảm biến IoT, báo giá thị trường chứng khoán, kết nối WebSocket).
-*   **Luồng tương tác:** Đối tượng phát sinh dữ liệu đóng vai trò là `Publisher` và các luồng tiêu thụ là `Subscriber`. Cơ chế thông báo được nâng cấp thêm khả năng điều tiết áp lực ngược (**Backpressure**) để ngăn tình trạng Subscriber bị quá tải bộ nhớ khi Publisher phát tín hiệu quá nhanh.
+*   **Luồng tương tác:** Đối tượng phát sinh dữ liệu đóng vai trò là `Publisher` và các luồng tiêu thụ là `Subscriber`. Cơ chế thông báo được nâng cấp thêm khả năng điều tiết **Backpressure** để ngăn tình trạng Subscriber bị quá tải bộ nhớ khi Publisher phát tín hiệu quá nhanh.
 *   **Giá trị kiến trúc:** Mở rộng mẫu Observer truyền thống thành mô hình xử lý bất đồng bộ, bền bỉ và kiểm soát tài nguyên hệ thống một cách chủ động.
 
 ---
@@ -228,7 +228,7 @@ graph LR
 
 1.  **Khớp nối trừu tượng (Abstract Coupling):** Chủ thể chỉ biết đến giao diện `Observer` mà không hề phụ thuộc vào kiểu lớp cụ thể hay logic nội bộ của các observer. Chúng có thể thuộc về các tầng kiến trúc hoàn toàn tách biệt.
 2.  **Khả năng mở rộng (Open/Closed Principle):** Bổ sung thêm các loại đối tượng quan sát mới trong tương lai mà không cần can thiệp hay thay đổi mã nguồn của lớp `Subject`.
-3.  **Hỗ trợ truyền thông quảng bá (Broadcast Communication):** Chủ thể phát đi một tín hiệu duy nhất, hệ thống tự động định tuyến và chuyển giao tới tất cả các thực thể quan tâm tại runtime.
+3.  **Hỗ trợ truyền thông quảng bá (Broadcast Communication):** Chủ thể phát đi một tín hiệu duy nhất, hệ thống tự động định tuyến và chuyển giao tới tất cả các thực thể quan tâm tại **Runtime**.
 
 ### Nhược điểm và Thách thức
 

@@ -5,6 +5,7 @@
 - [Khái Niệm & Mục Tiêu](#khái-niệm--mục-tiêu)
 - [Các Dạng Đa Hình Trong Lập Trình](#các-dạng-đa-hình-trong-lập-trình)
 - [Ví Dụ Đa Hình Runtime](#ví-dụ-đa-hình-runtime)
+- [Liên quan](#liên-quan)
 
 ---
 
@@ -83,8 +84,9 @@ public class NotificationManager {
 
 ## Liên quan
 
-*   [Builder Pattern](../creational/builder.md) — cùng nguyên lý **Decoupling qua Abstract Interface**: Builder dùng interface/abstract class làm hợp đồng xây dựng, Polymorphism dùng interface chung để tách phía gọi khỏi phía triển khai.
-*   [Dependency Inversion Principle](../solid/dependency_inversion_principle.md) — Polymorphism là cơ chế runtime cho phép **Dependency Inversion** hoạt động: phụ thuộc vào Abstraction chỉ có nghĩa khi Abstraction đó có thể được đa hình hóa thành nhiều triển khai khác nhau.
+[Builder Pattern](../creational/builder.md) chia sẻ cùng nguyên lý **Decoupling qua Abstract Interface**: Builder dùng interface/abstract class làm hợp đồng xây dựng, còn Polymorphism dùng interface chung để tách phía gọi khỏi phía triển khai. Ở góc nhìn phụ thuộc, [Dependency Inversion Principle](../solid/dependency_inversion_principle.md) là cơ chế **Runtime** cho phép Polymorphism phát huy tác dụng: phụ thuộc vào Abstraction chỉ có nghĩa khi Abstraction đó có thể được hiện thực bởi nhiều lớp khác nhau.
+
+[Tổng Quan OOP & Lịch Sử Paradigms](./overview.md) đặt late binding vào đúng vị trí của nó trong lịch sử paradigm: đa hình là cơ chế biến tư duy object thành hành vi chạy được, và cũng là lý do nhánh OOP theo hướng messaging tồn tại song song với nhánh class dựa trên kế thừa.
 
 ---
-[← Quay lại README OOP](README.md)
+[← Back to README](README.md)

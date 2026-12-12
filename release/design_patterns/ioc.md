@@ -14,7 +14,7 @@
 
 ## Vấn đề: Quản lý vòng đời và kết nối đối tượng
 
-Trong các ứng dụng quy mô nhỏ, một lớp nghiệp vụ (**Service**) thường tự đảm nhiệm việc khởi tạo trực tiếp các đối tượng phụ thuộc (**Dependencies**) thông qua toán tử **`new`**.
+Trong các ứng dụng quy mô nhỏ, một **Service** thường tự đảm nhiệm việc khởi tạo trực tiếp các **Dependencies** thông qua toán tử **`new`**.
 
 Khởi tạo trực tiếp dependency trong constructor:
 
@@ -32,12 +32,12 @@ public class OrderService {
 
 Cách tiếp cận này hoạt động ổn định khi hệ thống chỉ có số lượng ít đối tượng. Khi ứng dụng mở rộng quy mô lên hàng trăm dịch vụ, cấu trúc liên kết giữa các đối tượng trở nên phức tạp. Một service thông thường đòi hỏi thêm **Logger**, **Cache Client**, **Message Publisher**, **Audit Service** và các **Database Repositories**.
 
-Mô hình gắn kết chặt (*Tight Coupling*) khi các class tự khởi tạo phụ thuộc:
+Mô hình **Tight Coupling** khi các class tự khởi tạo phụ thuộc:
 
 ```mermaid
 graph TD
-    accTitle: Mo hinh Tight Coupling khi Service tu khoi tao Dependency
-    accDescr: So do the hien OrderService phu thuoc chat che vao MySQLOrderRepository va cac doi tuong ha tang cu the
+    accTitle: Mô hình Tight Coupling khi Service tự khởi tạo Dependency
+    accDescr: Sơ đồ thể hiện OrderService phụ thuộc chặt chẽ vào MySQLOrderRepository và các đối tượng hạ tầng cụ thể
 
     clientReq(["Client Call"]) --> orderService["OrderService"]
     orderService -->|"new"| mysqlRepo["MySQLOrderRepository"]
@@ -49,9 +49,9 @@ graph TD
 ```
 
 Khi mỗi lớp tự khởi tạo các phụ thuộc hạ tầng cụ thể, kiến trúc hệ thống phát sinh **ba rủi ro kỹ thuật trọng yếu**:
-- **Khó khăn trong kiểm thử tự động (*Testability*)**: Không thể thay thế `MySQLOrderRepository` bằng mock hoặc stub repository khi thực thi các bài kiểm thử đơn vị (*Unit Test*).
-- **Vi phạm tính linh hoạt (*Flexibility*)**: Việc chuyển đổi hệ quản trị cơ sở dữ liệu từ **MySQL** sang **PostgreSQL** đòi hỏi phải sửa đổi mã nguồn tại mọi service đang trực tiếp gọi lệnh `new`.
-- **Rối loạn quản lý tài nguyên (*Resource Management*)**: Việc phân tán hành vi khởi tạo các kết nối cơ sở dữ liệu (*Database Connections*) hoặc socket mạng dẫn đến nguy cơ rò rỉ và cạn kiệt tài nguyên bộ nhớ.
+- **Testability:** Không thể thay thế `MySQLOrderRepository` bằng mock hoặc stub repository khi thực thi các bài kiểm thử đơn vị (*Unit Test*).
+- **Flexibility:** Việc chuyển đổi hệ quản trị cơ sở dữ liệu từ **MySQL** sang **PostgreSQL** đòi hỏi phải sửa đổi mã nguồn tại mọi service đang trực tiếp gọi lệnh `new`.
+- **Resource Management:** Việc phân tán hành vi khởi tạo các kết nối cơ sở dữ liệu (*Database Connections*) hoặc socket mạng dẫn đến nguy cơ rò rỉ và cạn kiệt tài nguyên bộ nhớ.
 
 Câu hỏi cốt lõi đặt ra cho kiến trúc hướng đối tượng:
 
@@ -97,12 +97,12 @@ public class Application {
 
 ### 1. Luồng điều khiển trong mô hình truyền thống (Direct Control)
 
-Trong **mô hình truyền thống (*Direct Control*)**, mã nguồn ứng dụng đóng vai trò *chủ động*: tự mở kết nối, tự quyết định thời điểm khởi tạo đối tượng và điều phối luồng gọi hàm tuần tự.
+Trong mô hình **Direct Control**, mã nguồn ứng dụng đóng vai trò *chủ động*: tự mở kết nối, tự quyết định thời điểm khởi tạo đối tượng và điều phối luồng gọi hàm tuần tự.
 
 ```mermaid
 graph TD
-    accTitle: Luong dieu khien truyen thong Direct Control Flow
-    accDescr: Ma nguon nguoi dung chu dong khoi tao doi tuong, goi method va truy van co so du lieu
+    accTitle: Luồng điều khiển truyền thống (Direct Control Flow)
+    accDescr: Mã nguồn người dùng chủ động khởi tạo đối tượng, gọi method và truy vấn cơ sở dữ liệu
 
     appMain["Mã nguồn người dùng"] -->|"1. Khởi tạo đối tượng (new)"| compService["Service Instance"]
     compService -->|"2. Chủ động gọi"| compRepo["Repository Instance"]
@@ -111,12 +111,12 @@ graph TD
 
 ### 2. Luồng điều khiển trong mô hình Inversion of Control (Framework Control)
 
-Trong **mô hình IoC (*Inverted Control*)**, framework đóng vai trò *trung tâm điều phối*: framework khởi chạy một vòng lặp quản trị (*Event Loop / Dispatcher*), quản lý vòng đời đối tượng và tự động gọi các hook/handler của lập trình viên khi có request hoặc event thích hợp.
+Trong mô hình **Inverted Control**, framework đóng vai trò *trung tâm điều phối*: framework khởi chạy một vòng lặp quản trị (*Event Loop / Dispatcher*), quản lý vòng đời đối tượng và tự động gọi các hook/handler của lập trình viên khi có request hoặc event thích hợp.
 
 ```mermaid
 graph TD
-    accTitle: Luong dieu khien Inversion of Control Flow
-    accDescr: Framework Runtime nam quyen khoi tao doi tuong va kich hoat handler cua ung dung
+    accTitle: Luồng điều khiển Inversion of Control
+    accDescr: Framework Runtime nắm quyền khởi tạo đối tượng và kích hoạt handler của ứng dụng
 
     fwRuntime["Framework Runtime"] -->|"1. Quét cấu hình & Bootstrap"| iocEngine["IoC Lifecycle Manager"]
     iocEngine -->|"2. Khởi tạo & Lắp ráp Dependency"| managedService["Managed Service"]
@@ -131,7 +131,7 @@ graph TD
 
 ## Kỹ thuật Dependency Injection (DI)
 
-**Dependency Injection (DI)** là một *kỹ thuật triển khai cụ thể* nhằm hiện thực hóa nguyên lý IoC trong việc quản lý và cung cấp các phụ thuộc cho đối tượng từ bên ngoài.
+**Dependency Injection (DI)** là một kỹ thuật triển khai cụ thể nhằm hiện thực hóa nguyên lý IoC trong việc quản lý và cung cấp các phụ thuộc cho đối tượng từ bên ngoài.
 
 Năm 2004, **Martin Fowler** công bố bài viết *Inversion of Control Containers and the Dependency Injection pattern* nhằm làm rõ thuật ngữ: thay vì dùng từ "IoC" quá rộng, thuật ngữ **Dependency Injection** mô tả chính xác hành vi *đưa phụ thuộc từ bên ngoài vào đối tượng*.
 
@@ -157,8 +157,8 @@ Cơ chế lắp ráp phụ thuộc từ bên ngoài (*External Assembler*):
 
 ```mermaid
 graph LR
-    accTitle: Co che Dependency Injection tu ben ngoai
-    accDescr: External Assembler khoi tao Repository va inject vao OrderService qua Constructor
+    accTitle: Cơ chế Dependency Injection từ bên ngoài
+    accDescr: External Assembler khởi tạo Repository và inject vào OrderService qua Constructor
     
     extAssembler["External Assembler / Container"] -->|"1. new"| repoInstance["MySQLOrderRepository"]
     extAssembler -->|"2. Inject dependency"| svcInstance["OrderService Instance"]
@@ -171,8 +171,8 @@ Trong thực tế phát triển phần mềm, DI xuất hiện dưới ba hình 
 
 | Hình thức DI | Cơ chế thực hiện | Ưu điểm kỹ thuật | Hạn chế / Đánh giá |
 | :--- | :--- | :--- | :--- |
-| **Constructor Injection** | Truyền dependencies qua constructor khi tạo instance | Đảm bảo tính **bất biến (*Immutability*)** qua từ khóa `final`, phát hiện thiếu phụ thuộc ngay tại *compile-time*, dễ dàng viết unit test | Constructor phình to khi có quá nhiều dependencies (dấu hiệu cảnh báo cần refactor vi phạm [SRP](./solid/single_responsibility_principle.md)) |
-| **Setter Injection** | Cung cấp dependencies qua các phương thức `set...()` | Cho phép tái cấu hình hoặc gán **phụ thuộc tùy chọn (*Optional Dependencies*)** trong runtime | Đối tượng có thể rơi vào **trạng thái chưa hoàn chỉnh (*Incomplete State*)** nếu setter chưa được kích hoạt |
+| **Constructor Injection** | Truyền dependencies qua constructor khi tạo instance | Đảm bảo **Immutability** qua từ khóa `final`, phát hiện thiếu phụ thuộc ngay tại **Compile-time**, dễ dàng viết unit test | Constructor phình to khi có quá nhiều dependencies (dấu hiệu cảnh báo cần refactor vi phạm [SRP](./solid/single_responsibility_principle.md)) |
+| **Setter Injection** | Cung cấp dependencies qua các phương thức `set...()` | Cho phép tái cấu hình hoặc gán **Optional Dependencies** trong **Runtime** | Đối tượng có thể rơi vào **Incomplete State** nếu setter chưa được kích hoạt |
 | **Field Injection** | Gán trực tiếp vào thuộc tính qua cơ chế Reflection (`@Autowired`) | Mã nguồn ngắn gọn, loại bỏ hoàn toàn mã khởi tạo boilerplate | Gắn chặt vào cơ chế Reflection của Container, không thể khởi tạo an toàn bằng `new` trong unit test thuần |
 
 Ví dụ minh họa ba hình thức DI trong Java:
@@ -207,7 +207,7 @@ public class DependencyInjectionVariants {
 ```
 
 > [!TIP]
-> **Luôn ưu tiên Constructor Injection.** Cách tiếp cận này giúp đối tượng đạt trạng thái an toàn đa luồng (*Thread-safety*), bảo đảm mọi instance được tạo ra đều có đầy đủ phụ thuộc hợp lệ và hoàn toàn không phụ thuộc vào framework khi kiểm thử.
+> **Luôn ưu tiên Constructor Injection.** Cách tiếp cận này giúp đối tượng đạt trạng thái an toàn đa luồng (**Thread-safety**), bảo đảm mọi instance được tạo ra đều có đầy đủ phụ thuộc hợp lệ và hoàn toàn không phụ thuộc vào framework khi kiểm thử.
 
 ---
 
@@ -260,8 +260,8 @@ public class PostgresOrderRepository implements OrderRepository {
 
 ```mermaid
 graph TD
-    accTitle: Dao nguoc chieu phu thuoc theo DIP
-    accDescr: OrderService va cac Concrete Repository deu phu thuoc vao OrderRepository Abstraction
+    accTitle: Đảo ngược chiều phụ thuộc theo DIP
+    accDescr: OrderService và các Concrete Repository đều phụ thuộc vào OrderRepository Abstraction
     
     subgraph HighLevelModule ["High-Level Business Logic"]
         orderSvc["OrderService"] -->|"Gọi method của"| orderRepoInterface["«interface»<br/>OrderRepository"]
@@ -279,7 +279,7 @@ So sánh kiến trúc trước và sau khi áp dụng DIP:
 | Tiêu chí | Trước khi áp dụng DIP | Sau khi áp dụng DIP |
 | :--- | :--- | :--- |
 | **Hướng phụ thuộc** | Module cấp cao phụ thuộc trực tiếp vào module cấp thấp | Cả hai module cùng hướng sự phụ thuộc vào **Abstraction** trung gian |
-| **Mức độ ghép nối** | **Gắn kết chặt (*Tight Coupling*)** với implementation cụ thể | **Gắn kết lỏng (*Loose Coupling*)** thông qua hợp đồng interface |
+| **Mức độ ghép nối** | **Tight Coupling** với implementation cụ thể | **Loose Coupling** thông qua hợp đồng interface |
 | **Khả năng thay thế** | Rất khó khăn, kéo theo sửa đổi mã nguồn nghiệp vụ | Linh hoạt, chỉ cần bổ sung class mới hiện thực interface ([Open Closed Principle](./solid/open_closed_principle.md)) |
 | **Phạm vi kiểm thử** | Bắt buộc phải khởi chạy cơ sở dữ liệu thật | Dễ dàng cô lập bằng **Mock Object / Fake Repository** |
 
@@ -293,25 +293,25 @@ Bảng phân tầng kiến trúc từ triết lý đến công cụ tự động
 
 | Tầng kiến trúc | Khái niệm cốt lõi | Vai trò & Mục tiêu | Trách nhiệm chính | Mối quan hệ chuyển tiếp |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tầng Triết lý** (*Philosophy Layer*) | **Inversion of Control (IoC)** | Chuyển giao quyền kiểm soát luồng thực thi cho Framework | Định hình luồng điều khiển chung, loại bỏ sự chủ động khởi tạo cứng nhắc | Đặt nền móng tư tưởng cho các nguyên lý thiết kế hướng đối tượng |
-| **Tầng Thiết kế** (*Design Layer*) | [**Dependency Inversion Principle (DIP)**](./solid/dependency_inversion_principle.md) | Định hướng phụ thuộc vào **Abstraction** thay vì Concrete Class | Tách rời module nghiệp vụ cấp cao khỏi hạ tầng cấp thấp qua interface | Xác lập hợp đồng kiến trúc để kỹ thuật DI triển khai |
-| **Tầng Kỹ thuật** (*Implementation Layer*) | **Dependency Injection (DI)** | Cung cấp đối tượng phụ thuộc từ bên ngoài vào component | Thực thi liên kết các instance qua Constructor, Setter hoặc Field | Cung cấp cơ chế kỹ thuật cụ thể để Container tự động hóa |
-| **Tầng Công cụ** (*Automation Layer*) | **IoC Container** (Spring, NestJS) | Tự động hóa quản lý vòng đời và giải quyết cây phụ thuộc | Quét metadata, sắp xếp topo DAG, khởi tạo Bean và bọc proxy AOP | Hiện thực hóa toàn bộ chuỗi IoC $\rightarrow$ DIP $\rightarrow$ DI trên thực tế |
+| **Tầng Triết lý** | **Inversion of Control (IoC)** | Chuyển giao quyền kiểm soát luồng thực thi cho Framework | Định hình luồng điều khiển chung, loại bỏ sự chủ động khởi tạo cứng nhắc | Đặt nền móng tư tưởng cho các nguyên lý thiết kế hướng đối tượng |
+| **Tầng Thiết kế** | [**Dependency Inversion Principle (DIP)**](./solid/dependency_inversion_principle.md) | Định hướng phụ thuộc vào **Abstraction** thay vì Concrete Class | Tách rời module nghiệp vụ cấp cao khỏi hạ tầng cấp thấp qua interface | Xác lập hợp đồng kiến trúc để kỹ thuật DI triển khai |
+| **Tầng Kỹ thuật** | **Dependency Injection (DI)** | Cung cấp đối tượng phụ thuộc từ bên ngoài vào component | Thực thi liên kết các instance qua Constructor, Setter hoặc Field | Cung cấp cơ chế kỹ thuật cụ thể để Container tự động hóa |
+| **Tầng Công cụ** | **IoC Container** (Spring, NestJS) | Tự động hóa quản lý vòng đời và giải quyết cây phụ thuộc | Quét metadata, sắp xếp topo DAG, khởi tạo Bean và bọc proxy AOP | Hiện thực hóa toàn bộ chuỗi IoC $\rightarrow$ DIP $\rightarrow$ DI trên thực tế |
 
 Ma trận phân biệt ranh giới giữa IoC, DI và DIP:
 
 | Khái niệm | Bản chất tầng | Câu hỏi giải quyết | Phạm vi ảnh hưởng | Ví dụ điển hình |
 | :--- | :--- | :--- | :--- | :--- |
-| **IoC** | **Triết lý kiến trúc** (*Paradigm*) | *Ai điều khiển luồng thực thi và vòng đời?* | Toàn bộ ứng dụng và framework | Framework điều phối request tới controller thay vì code tự chạy vòng lặp |
-| **DIP** | **Nguyên tắc thiết kế** (*Design Principle*) | *Mã nguồn nên phụ thuộc vào cái gì?* | Quan hệ cấu trúc giữa các module | `OrderService` phụ thuộc vào `OrderRepository` interface |
-| **DI** | **Kỹ thuật triển khai** (*Implementation Pattern*) | *Làm sao đưa phụ thuộc vào bên trong đối tượng?* | Khởi tạo và liên kết các component | Truyền `OrderRepository` qua constructor của `OrderService` |
+| **IoC** | **Triết lý kiến trúc** | *Ai điều khiển luồng thực thi và vòng đời?* | Toàn bộ ứng dụng và framework | Framework điều phối request tới controller thay vì code tự chạy vòng lặp |
+| **DIP** | **Nguyên tắc thiết kế** | *Mã nguồn nên phụ thuộc vào cái gì?* | Quan hệ cấu trúc giữa các module | `OrderService` phụ thuộc vào `OrderRepository` interface |
+| **DI** | **Kỹ thuật triển khai** | *Làm sao đưa phụ thuộc vào bên trong đối tượng?* | Khởi tạo và liên kết các component | Truyền `OrderRepository` qua constructor của `OrderService` |
 
 ### Ba hiểu lầm phổ biến cần phân định
 
 1. **DI không đồng nghĩa với DIP**:
-   Khai báo `public OrderService(MySQLOrderRepository repo)` hoàn toàn tuân thủ kỹ thuật *Dependency Injection*, nhưng lại **vi phạm nghiêm trọng nguyên lý DIP** do vẫn gắn chặt vào một lớp cụ thể (*Concrete Class*).
+   Khai báo `public OrderService(MySQLOrderRepository repo)` hoàn toàn tuân thủ kỹ thuật *Dependency Injection*, nhưng lại **vi phạm nghiêm trọng nguyên lý DIP** do vẫn gắn chặt vào một **Concrete Class**.
 2. **DIP không bắt buộc phải có IoC Container**:
-   Lập trình viên hoàn toàn có thể hiện thực DIP và tự lắp ráp phụ thuộc bằng tay (**Pure DI / Manual DI**) trong phương thức `main()` mà không cần tới bất kỳ framework nào.
+   Lập trình viên hoàn toàn có thể hiện thực DIP và tự lắp ráp phụ thuộc bằng tay (**Pure DI**) trong phương thức `main()` mà không cần tới bất kỳ framework nào.
 3. **IoC không chỉ giới hạn trong Dependency Injection**:
    Các kiến trúc lắng nghe sự kiện (*Event Listeners*), cơ chế lọc request (*Servlet Filter Chains*) hay mẫu thiết kế *Template Method* đều là biểu hiện rõ nét của **IoC** mà không liên quan trực tiếp đến DI.
 
@@ -319,7 +319,7 @@ Ma trận phân biệt ranh giới giữa IoC, DI và DIP:
 
 ## Hiện thực IoC Container: Spring và NestJS
 
-Khi hệ thống phát triển lên đến hàng nghìn class, việc khởi tạo thủ công (*Pure DI*) trở nên bất khả thi. **IoC Container** đóng vai trò là cỗ máy tự động hóa việc đăng ký, giải quyết đồ thị phụ thuộc (*Dependency Graph Resolution*) và quản lý vòng đời của đối tượng.
+Khi hệ thống phát triển lên đến hàng nghìn class, việc khởi tạo thủ công (*Pure DI*) trở nên bất khả thi. **IoC Container** đóng vai trò là cỗ máy tự động hóa việc đăng ký, giải quyết đồ thị phụ thuộc (**Dependency Graph Resolution**) và quản lý vòng đời của đối tượng.
 
 ### 1. Spring Framework (Java Ecosystem)
 
@@ -417,8 +417,8 @@ Mối quan hệ phối hợp giữa các khái niệm:
 
 ```mermaid
 graph LR
-    accTitle: So do tong ket quan he giua IoC, DIP, DI va IoC Container
-    accDescr: Mo ta su phoi hop tu triet ly IoC, thiet ke DIP, ky thuat DI den cong cu IoC Container
+    accTitle: Sơ đồ tổng kết quan hệ giữa IoC, DIP, DI và IoC Container
+    accDescr: Mô tả sự phối hợp từ triết lý IoC, thiết kế DIP, kỹ thuật DI đến công cụ IoC Container
 
     iocNode["1. IoC<br/>(Triết lý)"] -->|"Định hướng"| dipNode["2. DIP<br/>(Thiết kế)"]
     dipNode -->|"Yêu cầu abstraction"| diNode["3. DI<br/>(Kỹ thuật)"]

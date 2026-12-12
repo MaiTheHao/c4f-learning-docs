@@ -22,6 +22,8 @@ Hệ quả là lớp gọi bị gắn chặt vào cấu trúc nội bộ của c
 
 **Law of Demeter (LoD)**, còn được gọi là **Principle of Least Knowledge**, phát biểu rằng một phương thức chỉ nên gửi thông điệp tới bốn nhóm đối tượng: chính bản thân nó, các đối tượng được truyền vào làm tham số, các đối tượng là thuộc tính trực tiếp của lớp, và các đối tượng do chính nó tạo ra. Nói cách khác, một phương thức không được phép nhờ một đối tượng quen biết để lấy về một đối tượng xa lạ rồi tiếp tục gọi hàm trên đối tượng xa lạ đó.
 
+Bốn nhóm đối tượng được phép nhận thông điệp từ một phương thức:
+
 | Đối tượng được phép nhận thông điệp | Ví dụ |
 | :--- | :--- |
 | Chính bản thân phương thức | `this.validate()` |

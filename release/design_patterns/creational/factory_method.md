@@ -1,73 +1,57 @@
 # Factory Method Pattern
 
-## Giới thiệu về Simple Factory (Không phải design pattern)
+## Table of Contents
 
-**Có thể bạn đã biết về Simple Factory mà không để ý:**
+- [1. Điểm xuất phát: Simple Factory](#1-điểm-xuất-phát-simple-factory)
+- [2. Ý đồ Thiết kế](#2-ý-đồ-thiết-kế)
+- [3. Cấu trúc Thành phần](#3-cấu-trúc-thành-phần)
+- [4. Ví dụ Triển khai](#4-ví-dụ-triển-khai)
+- [5. Đánh giá Hệ quả](#5-đánh-giá-hệ-quả)
 
-Có một hệ thống quản lý chó, trong đó có nhiều giống chó khác nhau:
+---
 
--   Giống Đức thì thông minh
--   Giống Mỹ thì mạnh mẽ
--   Giống Nhật thì đẹp gái
+## 1. Điểm xuất phát: Simple Factory
 
-Khi tạo con chó chỉ cần:
+Một hệ thống quản lý chó cần khởi tạo nhiều giống khác nhau, mỗi giống có tập tính riêng. Cách viết thẳng thắn nhất là dồn toàn bộ logic chọn giống vào một chỗ:
 
-```js
-if type == Đức => chó Đức
-else if type == Mỹ => chó Mỹ
+```text
+if type == Đức  => chó Đức
+else if type == Mỹ   => chó Mỹ
 else if type == Nhật => chó Nhật
 ```
 
-Nhưng với Simple Factory, nó không đáp ứng được **Open/Closed Principle (OCP)** vì mỗi khi thêm giống chó mới, ta phải sửa đổi mã nguồn của factory.
+Cách này chạy đúng, nhưng vi phạm **Open/Closed Principle (OCP)**: mỗi lần thêm một giống chó mới, ta buộc phải mở lại chính đoạn mã điều phối để sửa. Simple Factory thường được gọi là "factory" nhưng không phải một design pattern trong GoF, vì nó không đẩy được sự biến đổi ra khỏi nơi sử dụng.
 
 ---
 
-## Factory Method (Design Pattern)
+## 2. Ý đồ Thiết kế
 
-Đến với **Factory Method** (còn gọi là **Virtual Constructor**), nó sẽ hoạt động đáp ứng SOLID hơn và sẽ giải quyết được vấn đề của `Simple Factory`.
+**Factory Method** (còn gọi là **Virtual Constructor**) định nghĩa một giao diện tạo đối tượng ở lớp cha, nhưng để lớp con quyết định lớp cụ thể nào được khởi tạo. Lớp cha giữ nguyên khung xử lý, lớp con chỉ cắm vào phần "tạo ra sản phẩm".
 
-### Sơ đồ UML
-
-![alt text](assets/factory_method_uml.png)
-
-### Phân tích các thành phần trong Factory Method
-
--   **Product**: Interface chung cho các sản phẩm được tạo bởi Creator.
--   **Concrete Products**: Các lớp triển khai Product, đại diện cho từng loại sản phẩm cụ thể.
--   **Creator**: Khai báo phương thức factory (`createProduct()`), trả về Product. Creator có thể chứa logic nghiệp vụ liên quan đến sản phẩm.
--   **Concrete Creators**: Ghi đè phương thức factory để trả về sản phẩm cụ thể, có thể tạo mới hoặc lấy từ cache/object pool.
+Nhờ vậy, thêm một giống chó mới đồng nghĩa với việc thêm một cặp lớp mới, không đụng tới mã nguồn đang chạy.
 
 ---
 
-## Creator và Concrete Creator
+## 3. Cấu trúc Thành phần
 
--   **Creator**: DogFactory
--   **Concrete Creator**:
-    -   Chó Đức: `GermanDogFactory`
-    -   Chó Mỹ: `AmericanDogFactory`
-    -   Chó Nhật: `JapaneseDogFactory`
+Sơ đồ UML dưới đây thể hiện quan hệ giữa Creator và các sản phẩm cụ thể:
 
-Hiện tại ta có 1 hệ thống dựa trên **Factory Method pattern**.
+![Sơ đồ UML của Factory Method](assets/factory_method_uml.png)
 
----
+| Thành phần | Vai trò và Trách nhiệm |
+| :--- | :--- |
+| `Product` | Interface chung cho mọi sản phẩm do Creator tạo ra. |
+| `ConcreteProduct` | Các lớp triển khai `Product`, đại diện cho từng loại sản phẩm cụ thể. |
+| `Creator` | Khai báo phương thức factory `createProduct()` trả về `Product`, đồng thời chứa logic nghiệp vụ dùng sản phẩm đó. |
+| `ConcreteCreator` | Ghi đè phương thức factory để trả về sản phẩm cụ thể; có thể tạo mới hoặc lấy từ cache/object pool. |
 
-## Ưu và nhược điểm
-
-## Ưu điểm
-
--   **Mở rộng theo chiều ngang**: Khi thêm loại chó mới, chỉ cần tạo thêm một lớp `Concrete Factory` và một lớp sản phẩm mới, không ảnh hưởng đến các lớp hiện tại.
--   **Dễ bảo trì và quản lý**: Các nhà máy (factory) độc lập, mỗi nhà máy chỉ chịu trách nhiệm tạo một loại chó, giúp mã nguồn rõ ràng và dễ kiểm soát.
--   **Linh hoạt trong tích hợp**: Có thể dễ dàng kết hợp các loại factory khác nhau bằng cách sử dụng chung interface `DogFactory`.
-
-## Nhược điểm
-
--   **Số lượng Class nhiều**: Khi số lượng loại chó tăng, số lượng lớp factory và sản phẩm cũng tăng theo, dẫn đến hệ thống có nhiều lớp hơn, phức tạp hơn.
--   **Hạn chế mở rộng theo chiều dọc**: Nếu cần thay đổi cách tạo chó hoặc thêm method, phải sửa `Creator` và tất cả các `Concrete Creator`.
--   **Cấu trúc phân tầng sâu**: Việc sử dụng kế thừa (`Inheritance`) có thể tạo ra hierarchy nhiều tầng, gây khó khăn trong việc hiểu và bảo trì hệ thống.
+Trong ví dụ quản lý chó, `DogFactory` đóng vai `Creator`, còn `GermanDogFactory`, `AmericanDogFactory`, `JapaneseDogFactory` là các `ConcreteCreator` tương ứng với từng giống.
 
 ---
 
-## Ví dụ code:
+## 4. Ví dụ Triển khai
+
+Đoạn mã dưới đây giữ nguyên khung `DogFactory` và để từng nhà máy con quyết định giống chó cụ thể:
 
 ```java
 // Product
@@ -142,4 +126,21 @@ public class Main {
 ```
 
 ---
-[← Quay lại mục lục Creational](README.md)
+
+## 5. Đánh giá Hệ quả
+
+### Ưu điểm
+
+- **Mở rộng theo chiều ngang:** thêm giống chó mới chỉ cần thêm một cặp lớp, không ảnh hưởng mã nguồn hiện hữu.
+- **Dễ bảo trì:** mỗi nhà máy chỉ chịu trách nhiệm tạo một loại sản phẩm.
+- **Tích hợp linh hoạt:** các nhà máy khác nhau dùng chung interface `DogFactory` nên có thể hoán đổi ở nơi gọi.
+
+### Nhược điểm
+
+- **Số lượng lớp tăng:** mỗi loại sản phẩm kéo theo một lớp factory riêng.
+- **Hạn chế mở rộng theo chiều dọc:** muốn đổi cách tạo sản phẩm hoặc thêm phương thức vào `Creator` thì phải sửa toàn bộ `ConcreteCreator`.
+- **Phân cấp sâu:** lạm dụng kế thừa để mở rộng dễ tạo ra cây lớp nhiều tầng, khó theo dõi.
+
+---
+
+[← Back to README](README.md)

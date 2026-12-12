@@ -105,4 +105,4 @@ public interface Drivable {
 
 ---
 
-[← Quay lại README OOP](README.md)
+[← Back to README](README.md)

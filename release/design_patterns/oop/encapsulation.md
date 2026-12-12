@@ -10,7 +10,7 @@
 
 ## Khái Niệm & Mục Tiêu
 
-**Đóng gói (Encapsulation)** là cơ chế nén dữ liệu (trạng thái nội bộ) và các hàm xử lý dữ liệu đó vào trong cùng một thực thể độc lập (Class/Object), đồng thời kiểm soát quyền truy cập trực tiếp từ bên ngoài.
+**Đóng gói (Encapsulation)** là cơ chế gom dữ liệu (trạng thái nội bộ) và các hàm xử lý dữ liệu đó vào trong cùng một thực thể độc lập (Class/Object), đồng thời kiểm soát quyền truy cập trực tiếp từ bên ngoài.
 
 Mục tiêu chính:
 - **Bảo vệ tính toàn vẹn (Invariant Protection)**: Ngăn chặn dữ liệu bị sửa đổi tự do thành các giá trị không hợp lệ.
@@ -77,4 +77,4 @@ public class BankAccount {
 
 ---
 
-[← Quay lại README OOP](README.md)
+[← Back to README](README.md)

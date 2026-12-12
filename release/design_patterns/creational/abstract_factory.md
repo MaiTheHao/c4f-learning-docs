@@ -1,66 +1,71 @@
 # Abstract Factory Pattern
 
-`Abstract Factory` (còn được gọi là **Kit**) giúp tạo ra **họ các sản phẩm** liên quan thông qua `Concrete Factory`.
+## Table of Contents
 
-> Nó khác với `Factory Method` ở chỗ **"tạo ra họ sản phẩm"** chứ không phải một sản phẩm cụ thể.
-
----
-
-## Sơ đồ UML
-
-![alt text](assets/abstract_factory_uml.png)
+- [1. Động lực và Ý đồ Thiết kế](#1-động-lực-và-ý-đồ-thiết-kế)
+- [2. Cấu trúc Thành phần](#2-cấu-trúc-thành-phần)
+- [3. So sánh với Factory Method](#3-so-sánh-với-factory-method)
+- [4. Đánh giá Hệ quả](#4-đánh-giá-hệ-quả)
 
 ---
 
-## Phân tích cấu trúc
+## 1. Động lực và Ý đồ Thiết kế
 
-Giả sử bạn xây dựng một hệ thống quản lý **Cloud Service** cho nhiều nhà cung cấp như **AWS**, **Azure**, **GCP**.
+Một hệ thống quản lý hạ tầng cloud thường phải làm việc với nhiều nhà cung cấp, và mỗi nhà cung cấp có cách triển khai riêng cho từng loại tài nguyên: máy chủ (Server), lưu trữ (Storage), mạng (Network). Vấn đề không nằm ở việc chọn một lớp cụ thể, mà ở chỗ các tài nguyên trong cùng một hệ sinh thái phải tương thích với nhau.
 
-Mỗi nhà cung cấp sẽ có cách triển khai **tài nguyên** (**Product**) khác nhau:
-
--   **Máy chủ** - **Server**
--   **Dịch vụ lưu trữ** - **Storage**
--   **Dịch vụ mạng** - **Network**
-
-Nếu sử dụng **Factory Method pattern**, bạn cần tạo nhiều **Concrete Factory** riêng biệt cho từng loại sản phẩm:
-
--   `ServerFactory` → `AWSServerFactory`, `AzureServerFactory`, `GCPServerFactory`
--   `StorageFactory` → `AWSStorageFactory`, `AzureStorageFactory`, `GCPStorageFactory`
--   `NetworkFactory` → `AWSNetworkFactory`, `AzureNetworkFactory`, `GCPNetworkFactory`
-
-> Điều này làm tăng số lượng class và gây phức tạp khi muốn xây dựng hệ thống đồng nhất cho từng nhà cung cấp.
-
-Với **Abstract Factory pattern**, bạn chỉ cần một factory cho mỗi nhà cung cấp, giúp quản lý và mở rộng dễ dàng hơn.
-
--   Tạo một `CloudFactory` đóng vai trò là `AbstractFactory`, gồm các phương thức: `createServer()`, `createStorage()`, `createNetwork()`.
--   Tạo các `ConcreteFactory` như `AWSFactory`, `AzureFactory`, `GCPFactory` triển khai `CloudFactory`.
--   Mỗi `ConcreteFactory` sẽ tạo ra một **họ sản phẩm** gồm nhiều loại sản phẩm liên quan thông qua các method:
-
-    -   `AWSFactory` → `AWSServer`, `AWSStorage`, `AWSNetwork`
-    -   `AzureFactory` → `AzureServer`, `AzureStorage`, `AzureNetwork`
-    -   `GCPFactory` → `GCPServer`, `GCPStorage`, `GCPNetwork`
+`Abstract Factory` (còn gọi là **Kit**) cung cấp một giao diện để tạo ra cả một họ sản phẩm liên quan hoặc phụ thuộc lẫn nhau, mà nơi gọi không cần chỉ định lớp cụ thể. Đổi nhà cung cấp đồng nghĩa với đổi factory, toàn bộ họ sản phẩm đi theo và vẫn nhất quán.
 
 ---
 
-## Ưu và nhược điểm
+## 2. Cấu trúc Thành phần
+
+Sơ đồ UML dưới đây thể hiện một abstract factory sinh ra nhiều họ sản phẩm song song:
+
+![Sơ đồ UML của Abstract Factory](assets/abstract_factory_uml.png)
+
+Nếu chỉ dùng **Factory Method**, mỗi loại sản phẩm cần một cây factory riêng:
+
+- `ServerFactory` → `AWSServerFactory`, `AzureServerFactory`, `GCPServerFactory`
+- `StorageFactory` → `AWSStorageFactory`, `AzureStorageFactory`, `GCPStorageFactory`
+- `NetworkFactory` → `AWSNetworkFactory`, `AzureNetworkFactory`, `GCPNetworkFactory`
+
+Cách này làm số lớp tăng theo cấp số nhân và không bảo đảm các sản phẩm được chọn thuộc cùng một nhà cung cấp.
+
+Với **Abstract Factory**, chỉ cần một factory cho mỗi nhà cung cấp:
+
+- `CloudFactory` đóng vai trò `AbstractFactory` với các phương thức `createServer()`, `createStorage()`, `createNetwork()`.
+- `AWSFactory`, `AzureFactory`, `GCPFactory` triển khai `CloudFactory`.
+- Mỗi factory con tạo ra một họ sản phẩm nhất quán: `AWSFactory` → `AWSServer`, `AWSStorage`, `AWSNetwork`, và tương tự cho các nhà cung cấp còn lại.
+
+---
+
+## 3. So sánh với Factory Method
+
+Hai mẫu này chia sẻ phần lớn hệ quả, chỉ khác nhau ở đơn vị sản phẩm: một sản phẩm đơn lẻ so với cả một họ sản phẩm.
+
+| Tiêu chí | Abstract Factory | Factory Method |
+| :--- | :--- | :--- |
+| **Đơn vị sản phẩm** | Một họ sản phẩm liên quan. | Một sản phẩm đơn lẻ. |
+| **Cơ chế mở rộng** | Thêm nhà cung cấp mới bằng một factory mới. | Thêm sản phẩm mới bằng một cặp lớp creator/product. |
+| **Mở rộng theo chiều ngang** | Dễ, miễn là không thêm loại sản phẩm mới. | Dễ. |
+| **Mở rộng theo chiều dọc** | Khó: thêm loại sản phẩm buộc sửa interface và mọi factory. | Khó: sửa `Creator` và toàn bộ lớp con. |
+| **Số lượng lớp** | Nhiều, nhân theo số nhà cung cấp và số loại sản phẩm. | Nhiều, nhân theo số loại sản phẩm. |
+
+---
+
+## 4. Đánh giá Hệ quả
 
 ### Ưu điểm
 
--   **Dễ mở rộng theo chiều ngang:** Thêm hãng hoặc nhóm sản phẩm mới → tạo thêm concrete factory.
--   **Đồng nhất sản phẩm:** Các sản phẩm trong cùng một họ được tạo bởi cùng một factory, đảm bảo tính tương thích.
--   **Dễ bảo trì:** Thay đổi cách tạo sản phẩm trong một họ → chỉ cần sửa concrete factory tương ứng.
+- **Mở rộng theo chiều ngang:** thêm nhà cung cấp mới chỉ cần thêm một concrete factory.
+- **Đồng nhất sản phẩm:** các sản phẩm trong cùng một họ được tạo bởi cùng một factory nên luôn tương thích.
+- **Dễ bảo trì:** thay đổi cách tạo sản phẩm của một họ chỉ ảnh hưởng factory tương ứng.
 
 ### Nhược điểm
 
--   **Khó mở rộng theo chiều dọc:** Thêm loại sản phẩm mới trong nhóm → phải sửa interface và tất cả concrete factory hiện có.
--   **Số lượng class nhiều:** Mỗi nhóm sản phẩm cần một concrete factory riêng, làm tăng số lượng class.
-
-> Điểm chung dễ thấy giữa `Abstract Factory pattern` và `Factory Method pattern`:
->
-> -   Dễ dàng mở rộng theo chiều ngang.
-> -   Dễ bảo trì do các `FactoryConcrete` tách biệt.
-> -   Số lượng `ConcreteClass` nhiều.
-> -   Khó mở rộng theo chiều dọc.
+- **Khó mở rộng theo chiều dọc:** thêm loại sản phẩm mới buộc phải sửa interface và toàn bộ concrete factory hiện có.
+- **Số lượng lớp lớn:** mỗi họ sản phẩm cần một concrete factory riêng.
 
 ---
-[← Quay lại mục lục Creational](README.md)
+
+[← Back to README](README.md)

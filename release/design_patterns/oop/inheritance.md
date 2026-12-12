@@ -69,4 +69,4 @@ public class CreditCardProcessor extends PaymentProcessor {
 
 ---
 
-[← Quay lại README OOP](README.md)
+[← Back to README](README.md)

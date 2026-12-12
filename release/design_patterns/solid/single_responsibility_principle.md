@@ -1,5 +1,12 @@
 # Single Responsibility Principle (SRP)
 
+## Table of Contents
+
+- [Ví dụ](#ví-dụ)
+- [Lợi ích](#lợi-ích)
+- [Liên quan](#liên-quan)
+- [Bổ sung: Góc nhìn Kiến trúc](#bổ-sung-góc-nhìn-kiến-trúc)
+
 **Một lớp chỉ nên có một lý do để thay đổi, tức là nó chỉ nên có một trách nhiệm duy nhất.**
 
 ---
@@ -78,12 +85,11 @@ public class UserManager {
 
 ## Liên quan
 
-*   [Builder Pattern](../creational/builder.md) — Builder là ví dụ điển hình của **Single Responsibility** ở tầng tạo đối tượng: tách trách nhiệm "biết cách lắp ghép các bước" (Builder/Director) ra khỏi chính đối tượng kết quả (Product).
+[Builder Pattern](../creational/builder.md) là ví dụ điển hình của **Single Responsibility** ở tầng tạo đối tượng: nó tách trách nhiệm "biết cách lắp ghép các bước" (Builder/Director) ra khỏi chính đối tượng kết quả (Product).
 
 ---
-[← Quay lại mục lục SOLID](README.md)
 
-## Bonus
+## Bổ sung: Góc nhìn Kiến trúc
 
 Nguyên tắc Đơn trách nhiệm, viết tắt là SRP, là một trong năm nguyên tắc SOLID nhưng lại có lẽ là nguyên tắc bị hiểu nhầm nhiều nhất. Lý do chính nằm ở cái tên của nó, bởi vì cái tên ấy dễ khiến người lập trình nghe xong và vội vàng kết luận rằng mỗi mô-đun chỉ nên làm đúng một việc. Cần phải nói rõ rằng đúng là có một nguyên tắc như vậy tồn tại, đó là nguyên tắc mỗi hàm chỉ nên thực hiện một và chỉ một nhiệm vụ duy nhất. Chúng ta áp dụng nguyên tắc này khi tách một hàm lớn thành nhiều hàm nhỏ hơn, tức là áp dụng ở những tầng thấp nhất của mã nguồn. Tuy nhiên, đó không phải là một trong các nguyên tắc SOLID, và đó cũng không phải là SRP.
 
@@ -92,3 +98,6 @@ Vậy SRP thực sự nói về điều gì. Động lực để nguyên tắc n
 Về cách ứng dụng, SRP được áp dụng rộng rãi từ cấp độ lớp và cấp độ hàm bằng cách tách những phương thức phục vụ các actor khác nhau ra thành những cấu trúc riêng biệt. Khi bước lên cấp độ thành phần, nguyên tắc này biến đổi thành Nguyên tắc Đóng chung, viết tắt là CCP, nhằm nhóm những lớp thay đổi vì cùng một lý do vào chung một thành phần. Còn ở cấp độ kiến trúc, SRP định hình nên các trục thay đổi để xác định vị trí đặt những ranh giới kiến trúc, qua đó ngăn cách giữa các miền nghiệp vụ với nhau.
 
 Cuối cùng, cần nhận thức rõ những đánh đổi đi kèm. Việc tuân thủ SRP một cách khắt khe sẽ dẫn đến sự gia tăng số lượng các lớp, các giao diện và các mô-đun nhỏ trong toàn hệ thống. Sự phân tán mã nguồn này đòi hỏi các kỹ sư phải xây dựng những cơ chế phối hợp, quản lý sự phụ thuộc và tổ chức mã phức tạp hơn, để tránh việc hệ thống trở nên manh mún hoặc gây khó khăn cho việc theo dõi luồng thực thi tổng thể.
+
+---
+[← Back to README](README.md)

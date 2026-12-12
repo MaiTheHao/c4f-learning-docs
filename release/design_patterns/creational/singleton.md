@@ -1,17 +1,34 @@
 # Singleton Pattern
 
-Singleton là mẫu thiết kế đảm bảo chỉ có một instance duy nhất của một class trong toàn bộ ứng dụng.
+## Table of Contents
 
-## Cách triển khai cơ bản
+- [1. Động lực và Ý đồ Thiết kế](#1-động-lực-và-ý-đồ-thiết-kế)
+- [2. Hai cách khởi tạo cơ bản](#2-hai-cách-khởi-tạo-cơ-bản)
+- [3. An toàn Đa luồng](#3-an-toàn-đa-luồng)
+- [4. Đánh giá Hệ quả](#4-đánh-giá-hệ-quả)
 
-### 1. Lazy Singleton
+---
 
-Instance chỉ được tạo khi gọi `getInstance()`.
+## 1. Động lực và Ý đồ Thiết kế
+
+Một số tài nguyên trong ứng dụng chỉ được phép tồn tại đúng một thực thể: bộ điều phối luồng, bộ nhớ đệm cấu hình, kết nối tới một thiết bị phần cứng. Nếu mỗi nơi trong mã nguồn tự khởi tạo tài nguyên ấy, hệ thống sẽ có nhiều bản sao tranh chấp nhau và không còn cách nào kiểm soát trạng thái chung.
+
+**Singleton** giải quyết bài toán đó bằng hai việc: chặn mọi con đường khởi tạo từ bên ngoài (constructor `private`), và mở ra một phương thức tĩnh duy nhất để lấy về instance dùng chung.
+
+---
+
+## 2. Hai cách khởi tạo cơ bản
+
+### 2.1. Lazy Singleton
+
+Instance chỉ được tạo ở lần gọi `getInstance()` đầu tiên. Đoạn mã dưới đây minh họa dạng triển khai tối giản:
 
 ```java
 public class App {
     private static App instance;
+
     private App() {}
+
     public static App getInstance() {
         if (instance == null) {
             instance = new App();
@@ -21,29 +38,35 @@ public class App {
 }
 ```
 
--   **Ưu điểm:** Tiết kiệm tài nguyên
--   **Nhược điểm:** Cần xử lý đồng bộ nếu dùng đa luồng.
+- **Ưu điểm:** chỉ cấp phát khi thực sự cần, tiết kiệm tài nguyên lúc khởi động.
+- **Nhược điểm:** chưa an toàn trong môi trường đa luồng.
 
-### 2. Eager Singleton
+### 2.2. Eager Singleton
 
-Instance được tạo ngay khi class được load.
+Instance được tạo ngay khi lớp được nạp. Đoạn mã dưới đây là dạng triển khai tương ứng:
 
 ```java
 public class App {
     private static final App instance = new App();
+
     private App() {}
+
     public static App getInstance() {
         return instance;
     }
 }
 ```
 
--   **Ưu điểm:** Đơn giản, thread-safe
--   **Nhược điểm:** Có thể lãng phí tài nguyên nếu không dùng đến instance.
+- **Ưu điểm:** đơn giản và thread-safe nhờ cơ chế nạp lớp.
+- **Nhược điểm:** lãng phí tài nguyên nếu instance không bao giờ được dùng tới.
 
-## Triển khai đa luồng
+---
 
--   **Double Check Locking**: Đảm bảo chỉ tạo một instance trong môi trường đa luồng.
+## 3. An toàn Đa luồng
+
+Lazy Singleton ở mục 2.1 có một khe hở: hai luồng cùng đi qua kiểm tra `instance == null` trước khi luồng nào kịp gán giá trị, và cả hai đều tạo instance. Có hai cách xử lý phổ biến.
+
+**Double Check Locking** chỉ khóa khi instance chưa tồn tại, nhờ vậy chi phí đồng bộ không nằm trên đường đi nóng:
 
 ```java
 public static App getInstance() {
@@ -58,7 +81,7 @@ public static App getInstance() {
 }
 ```
 
--   **Synchronized Method**: Đơn giản nhưng hiệu suất thấp.
+**Synchronized Method** khóa toàn bộ phương thức, dễ đọc nhưng mọi lời gọi đều phải xếp hàng:
 
 ```java
 public static synchronized App getInstance() {
@@ -69,20 +92,26 @@ public static synchronized App getInstance() {
 }
 ```
 
-## Ưu và nhược điểm
+> [!NOTE]
+> Trong Java, `enum` với một hằng số duy nhất là cách triển khai gọn nhất và an toàn trước cả reflection lẫn tuần tự hóa (serialization). Đây là lựa chọn mặc định đáng cân nhắc trước khi tự viết cơ chế khóa thủ công.
+
+---
+
+## 4. Đánh giá Hệ quả
 
 ### Ưu điểm
 
--   Đảm bảo chỉ có một instance duy nhất, giúp tiết kiệm tài nguyên.
--   Cung cấp một điểm truy cập toàn cục cho instance.
+- Đảm bảo duy nhất một instance, kiểm soát được tài nguyên dùng chung.
+- Cung cấp một điểm truy cập toàn cục nhất quán.
 
 ### Nhược điểm
 
--   Khó kiểm thử (Unit Test) vì không thể mock instance.
--   Có thể gây tight coupling và giảm linh hoạt.
--   Phụ thuộc không rõ ràng: Các phần khác nhau của mã có thể phụ thuộc vào singleton mà không thể hiện rõ ràng trong cấu trúc code.
--   Vấn đề với biến tĩnh và bộ nạp lớp: Singleton có thể không thực sự duy nhất nếu ứng dụng sử dụng nhiều class loader (ví dụ: trong môi trường web).
--   Trạng thái toàn cục có thể thay đổi: Singleton có trạng thái toàn cục dễ bị thay đổi, dẫn đến lỗi khó kiểm soát và bảo trì.
+- Khó kiểm thử đơn vị vì instance không thể thay bằng mock.
+- Tạo **Tight Coupling** ngầm: các lớp gọi `getInstance()` phụ thuộc vào Singleton mà không thể hiện rõ trong chữ ký hàm.
+- Phụ thuộc ẩn: nhìn vào constructor của một lớp, không thể biết nó đang dùng tài nguyên toàn cục nào.
+- Không thực sự duy nhất nếu ứng dụng nạp cùng một lớp bằng nhiều class loader (ví dụ trong môi trường ứng dụng web).
+- Trạng thái toàn cục dễ bị thay đổi từ bất kỳ đâu, sinh ra lỗi khó truy vết.
 
 ---
-[← Quay lại mục lục Creational](README.md)
+
+[← Back to README](README.md)

@@ -1,5 +1,12 @@
 # Open Closed Principle (OCP)
 
+## Table of Contents
+
+- [Ví dụ](#ví-dụ)
+- [Tại sao tạo nhiều file sinh ra boilerplate nhưng lại tối ưu hơn?](#tại-sao-tạo-nhiều-file-sinh-ra-boilerplate-nhưng-lại-tối-ưu-hơn)
+- [Lợi ích](#lợi-ích)
+- [Bổ sung: Góc nhìn Kiến trúc](#bổ-sung-góc-nhìn-kiến-trúc)
+
 **Một thực thể phần mềm nên được mở để mở rộng nhưng đóng để sửa đổi.**
 
 ---
@@ -107,12 +114,14 @@ graph TD
 -   Thiết kế lỏng lẻo, các module ít phụ thuộc nhau.
 
 ---
-[← Quay lại mục lục SOLID](README.md)
 
-## Bonus:
+## Bổ sung: Góc nhìn Kiến trúc
 
 Nguyên tắc Mở Đóng, viết tắt là OCP, được Bertrand Meyer đưa ra vào năm 1988 và phát biểu rằng một thành phần phần mềm phải mở cho việc mở rộng nhưng phải đóng đối với việc sửa đổi. Nói cách khác, hành vi của một thành phần phần mềm phải có khả năng được mở rộng mà không cần phải chỉnh sửa chính thành phần đó. Đây chính là lý do nền tảng nhất khiến chúng ta nghiên cứu kiến trúc phần mềm, bởi vì rõ ràng nếu những mở rộng đơn giản về yêu cầu lại buộc phải thay đổi hàng loạt trên toàn hệ thống phần mềm, thì kiến trúc sư của hệ thống đó đã thất bại một cách ngoạn mục. Phần lớn những người học thiết kế phần mềm đều nhận ra OCP như một nguyên tắc dẫn dắt họ trong việc thiết kế các lớp và các mô-đun, nhưng nguyên tắc này còn mang ý nghĩa lớn hơn nữa khi chúng ta xét đến cấp độ các thành phần kiến trúc.
 
 Về động lực tồn tại, OCP được đề xuất nhằm giải quyết vấn đề giòn gãy và chi phí bảo trì đắt đỏ của phần mềm, khi những thay đổi nhỏ về yêu cầu nghiệp vụ lại bắt buộc phải chỉnh sửa hàng loạt mã nguồn hiện có. Nguyên tắc đặt ra mục tiêu cốt lõi là bảo vệ các mã nguồn cũ đang hoạt động ổn định khỏi những chỉnh sửa trực tiếp, qua đó hạn chế tối đa nguy cơ phát sinh lỗi dây chuyền. Về cách ứng dụng, OCP được thực thi thông qua việc chia tách chức năng dựa trên nguyên do và thời điểm thay đổi, sau đó tổ chức các phụ thuộc nguồn thành một hệ thống phân cấp bảo vệ các thành phần chính sách cấp cao như Interactors khỏi tác động thay đổi của các chi tiết cấp thấp như giao diện người dùng hay cơ sở dữ liệu. Trong thiết kế hướng đối tượng, OCP thường được hiện thực hóa bằng tính đa hình kết hợp với các mẫu thiết kế như Strategy, Factory Method hoặc Template Method.
 
 Về những đánh đổi, OCP đòi hỏi sự gia tăng mức độ trừu tượng hóa và độ phức tạp ban đầu của kiến trúc hệ thống. Việc đóng tuyệt đối một trăm phần trăm trước mọi sự thay đổi là điều không thể đạt được, do đó kiến trúc sư phải chấp nhận đánh đổi bằng cách dự đoán có chiến lược những loại thay đổi phổ biến nhất để thiết lập ranh giới cho phù hợp. Cần lưu ý thêm rằng Nguyên tắc Đơn trách nhiệm nói về các hàm và các lớp, nhưng nó còn tái xuất hiện dưới một hình thức khác ở hai cấp độ cao hơn. Ở cấp độ thành phần, nó trở thành Nguyên tắc Đóng chung. Còn ở cấp độ kiến trúc, nó trở thành Trục thay đổi, chịu trách nhiệm cho việc tạo ra các ranh giới kiến trúc.
+
+---
+[← Back to README](README.md)
