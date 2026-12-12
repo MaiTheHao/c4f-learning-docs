@@ -817,6 +817,108 @@ window.DOCS_MANIFEST = [
     "folder": "release/software_architecture/04_architecture_styles"
   },
   {
+    "path": "release/web_apis/README.md",
+    "title": "Web APIs: REST, WebSocket và gRPC",
+    "category": "release",
+    "folder": "release/web_apis"
+  },
+  {
+    "path": "release/web_apis/comparison.md",
+    "title": "So sánh REST, gRPC và WebSocket: Chọn Đúng Công cụ",
+    "category": "release",
+    "folder": "release/web_apis"
+  },
+  {
+    "path": "release/web_apis/grpc/01_what_is_grpc.md",
+    "title": "gRPC là gì và Vì sao nó Tồn tại",
+    "category": "release",
+    "folder": "release/web_apis/grpc"
+  },
+  {
+    "path": "release/web_apis/grpc/02_protocol_buffers_and_http2.md",
+    "title": "Protocol Buffers và HTTP/2: Nền tảng của gRPC",
+    "category": "release",
+    "folder": "release/web_apis/grpc"
+  },
+  {
+    "path": "release/web_apis/grpc/03_practice_and_tradeoffs.md",
+    "title": "gRPC trong Thực tế: Streaming, Vận hành và Trade-off",
+    "category": "release",
+    "folder": "release/web_apis/grpc"
+  },
+  {
+    "path": "release/web_apis/grpc/README.md",
+    "title": "gRPC: RPC Hiệu năng cao trên HTTP/2",
+    "category": "release",
+    "folder": "release/web_apis/grpc"
+  },
+  {
+    "path": "release/web_apis/restful_api/01_what_is_rest.md",
+    "title": "REST là gì và Vì sao nó Tồn tại",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/02_rest_constraints.md",
+    "title": "Sáu Ràng buộc của REST",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/03_http_foundation.md",
+    "title": "Nền tảng HTTP của RESTful API",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/04_design_conventions.md",
+    "title": "Thiết kế RESTful API trong Thực tế",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/05_history.md",
+    "title": "Lịch sử RESTful API: Từ Web Nguyên thủy đến Hiện đại",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/06_tradeoffs.md",
+    "title": "Trade-off và Giới hạn của RESTful API",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/restful_api/README.md",
+    "title": "RESTful API: Từ Kiến trúc đến Thực tiễn",
+    "category": "release",
+    "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/websocket/01_what_is_websocket.md",
+    "title": "WebSocket là gì và Vì sao nó Tồn tại",
+    "category": "release",
+    "folder": "release/web_apis/websocket"
+  },
+  {
+    "path": "release/web_apis/websocket/02_protocol_and_handshake.md",
+    "title": "Giao thức WebSocket: Bắt tay, Khung dữ liệu và Kết nối",
+    "category": "release",
+    "folder": "release/web_apis/websocket"
+  },
+  {
+    "path": "release/web_apis/websocket/03_practice_and_tradeoffs.md",
+    "title": "WebSocket trong Thực tế: Vận hành, Bảo mật và Trade-off",
+    "category": "release",
+    "folder": "release/web_apis/websocket"
+  },
+  {
+    "path": "release/web_apis/websocket/README.md",
+    "title": "WebSocket: Kết nối Song công Thời gian thực",
+    "category": "release",
+    "folder": "release/web_apis/websocket"
+  },
+  {
     "path": "release/web_servers/README.md",
     "title": "Web Servers",
     "category": "release",
