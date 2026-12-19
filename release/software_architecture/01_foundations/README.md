@@ -9,7 +9,7 @@
 
 ## Abstract
 
-Chương này trang bị những quy luật và thước đo cơ bản nhất để người đọc đánh giá chất lượng một thiết kế phần mềm bằng lập luận kỹ thuật thay vì cảm tính. Từ ba quy luật bất biến về **Trade-off**, bối cảnh **Why** và dải quang phổ **Sweet Spot**, nội dung đi tiếp xuống tầng cấu trúc với **Cohesion**, **Coupling** và **Connascence** cùng hai quy tắc refactor giúp biến mục tiêu **Loose Coupling** thành hành động cụ thể.
+Chương này trang bị những quy luật, thước đo và khái niệm cơ bản nhất để người đọc đánh giá chất lượng một thiết kế phần mềm bằng lập luận kỹ thuật thay vì cảm tính. Từ ba quy luật bất biến về **Trade-off**, bối cảnh **Why** và dải quang phổ **Sweet Spot**, nội dung đi tiếp xuống tầng cấu trúc với **Cohesion**, **Coupling**, **Connascence** và khép lại bằng **Architectural Characteristics** (`-ilities`) cùng cơ chế đo lường và quản trị.
 
 ---
 
@@ -22,6 +22,10 @@ Hệ thống hóa ba quy luật nền tảng từ *Fundamentals of Software Arch
 ### Cohesion, Coupling và Connascence
 
 Định nghĩa ba thước đo cấu trúc cốt lõi, phân biệt ràng buộc tĩnh với ràng buộc động trong **Connascence**, và áp dụng **Rule of Degree** cùng **Rule of Locality** để ưu tiên thứ tự refactor. [Xem chi tiết bài 02](02_coupling_cohesion_connascence.md).
+
+### Architectural Characteristics
+
+Giải thích bản chất và ba tiêu chí nhận diện **`-ilities`**, phân biệt **Explicit**, **Implicit**, **Composite**, gom nhóm đặc tính **Operational** với **Structural**, đồng thời trình bày cách quản trị bằng **Architectural Quantum**, **Fitness Functions** và các trục đánh đổi cốt lõi. [Xem chi tiết bài 03](03_architectural_characteristics.md).
 
 ---
 [← Back to README](../README.md)

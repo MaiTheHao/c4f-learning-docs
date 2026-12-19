@@ -17,7 +17,7 @@ Chương mở đầu dẫn dắt người đọc tiếp cận kiến trúc phầ
 
 ### Kiến trúc Phần mềm là Gì và Tư duy của Kiến trúc sư
 
-Tổng hợp bốn chiều cốt lõi của kiến trúc phần mềm, so sánh giá trị ngắn hạn của **Behavior** với giá trị dài hạn của **Structure**, và thiết lập ba nguyên tắc tư duy theo bối cảnh, **Trade-off** và dải quang phổ. [Xem chi tiết bài 01](01_what_is_architecture.md).
+Tổng hợp bốn chiều cốt lõi của kiến trúc phần mềm, so sánh giá trị ngắn hạn của **Behavior** với giá trị dài hạn của **Structure**, phân tích ba trụ cột của tư duy kiến trúc (**Technical Breadth**, **Business Drivers**, mở rộng tầm nhìn giải pháp) và các **mâu thuẫn thường gặp** khi ra quyết định. [Xem chi tiết bài 01](01_what_is_architecture.md).
 
 ### Bối cảnh Trong Kiến trúc Phần mềm
 

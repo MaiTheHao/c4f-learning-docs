@@ -12,15 +12,15 @@
 
 ## Tổng quan Ba Quy luật
 
-Hệ thống phần mềm phức tạp hiếm khi sụp đổ vì lập trình viên thiếu kỹ năng viết mã. Phần lớn sự cố bắt nguồn từ các quyết định kiến trúc giáo điều, coi một giải pháp là **"Silver Bullet"** và áp dụng bất chấp bối cảnh vận hành.
+Hệ thống phần mềm phức tạp hiếm khi sụp đổ vì lập trình viên thiếu kỹ năng viết mã. Phần lớn sự cố bắt nguồn từ các quyết định kiến trúc rập khuôn, coi một giải pháp là **Silver Bullet** và áp dụng bất chấp bối cảnh vận hành.
 
-Trong *Fundamentals of Software Architecture*, Mark Richards và Neal Ford đúc kết ba quy luật nền tảng chi phối toàn bộ tiến trình thiết kế hệ thống:
+Trong _Fundamentals of Software Architecture_, Mark Richards và Neal Ford đúc kết ba quy luật nền tảng chi phối toàn bộ tiến trình thiết kế hệ thống:
 
-| Quy luật | Trọng tâm Thiết kế | Sai lầm Thường gặp |
-| :--- | :--- | :--- |
-| **First Law** | Đánh giá đa chiều mọi hệ quả kỹ thuật | Tin rằng tồn tại giải pháp hoàn hảo; bỏ qua chi phí ẩn về hạ tầng và vận hành. |
+| Quy luật       | Trọng tâm Thiết kế                       | Sai lầm Thường gặp                                                                                      |
+| :------------- | :--------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| **First Law**  | Đánh giá đa chiều mọi hệ quả kỹ thuật    | Tin rằng tồn tại giải pháp hoàn hảo; bỏ qua chi phí ẩn về hạ tầng và vận hành.                          |
 | **Second Law** | Bảo toàn lý do và bối cảnh ra quyết định | Chỉ ghi lại công nghệ triển khai (`How`) mà bỏ quên lý do (`Why`), khiến đội kế thừa ngại tái cấu trúc. |
-| **Third Law** | Định vị điểm cân bằng trên dải quang phổ | Xem quyết định là đúng hoặc sai tuyệt đối; áp đặt mô hình phức tạp khi bối cảnh chưa cần. |
+| **Third Law**  | Định vị điểm cân bằng trên dải quang phổ | Xem quyết định là đúng hoặc sai tuyệt đối; áp đặt mô hình phức tạp khi bối cảnh chưa cần.               |
 
 ---
 
@@ -40,8 +40,8 @@ Không tồn tại giải pháp tối ưu tuyệt đối trên mọi phương di
 
 Chi tiết triển khai (`How`) thay đổi nhanh theo công nghệ. Ngược lại, lý do kiến trúc và bối cảnh kinh doanh (`Why`) mới là tri thức cốt lõi cần lưu giữ dài hạn:
 
-- **Thiếu bối cảnh Why:** Ghi chép kiểu *"Hệ thống dùng `Apache Kafka`"* chỉ mô tả công cụ. Khi quy mô hoặc chi phí vận hành cụm tăng cao, đội kế thừa không có căn cứ để đánh giá việc thay thế.
-- **Bảo toàn bối cảnh Why:** Ghi rõ *"Dùng message broker phân tán bất đồng bộ để đệm tải cho cổng thanh toán, giữ `p99 latency` dưới 150ms và `throughput` 12.000 req/s vào đỉnh khuyến mại"* giúp đội ngũ tự tin cân nhắc `RabbitMQ`, `NATS` hay `Cloud Pub/Sub` mà vẫn bảo vệ cam kết SLO.
+- **Thiếu bối cảnh Why:** Ghi chép kiểu _"Hệ thống dùng `Apache Kafka`"_ chỉ mô tả công cụ. Khi quy mô hoặc chi phí vận hành cụm tăng cao, đội kế thừa không có căn cứ để đánh giá việc thay thế.
+- **Bảo toàn bối cảnh Why:** Ghi rõ _"Dùng message broker phân tán bất đồng bộ để đệm tải cho cổng thanh toán, giữ `p99 latency` dưới 150ms và `throughput` 12.000 req/s vào đỉnh khuyến mại"_ giúp đội ngũ tự tin cân nhắc `RabbitMQ`, `NATS` hay `Cloud Pub/Sub` mà vẫn bảo vệ cam kết SLO.
 
 Công cụ chuẩn mực để lưu trữ bối cảnh này là tài liệu **ADR**, gồm bối cảnh, quyết định, các phương án bị loại trừ và hệ quả **Trade-off** được chấp thuận.
 
@@ -58,8 +58,10 @@ Trong kỹ nghệ phần mềm, quyết định kiến trúc hiếm khi rạch r
 
 ## Liên quan
 
-*   [Kiến trúc Phần mềm là Gì và Tư duy của Kiến trúc sư](../00_introduction/01_what_is_architecture.md) — ba quy luật này cụ thể hóa khung **tư duy theo bối cảnh và Trade-off** được giới thiệu ở chương mở đầu.
-*   [Cohesion, Coupling và Connascence](02_coupling_cohesion_connascence.md) — vận dụng **First Law** ở tầng cấu trúc: đạt **High Cohesion** và **Loose Coupling** luôn là bài toán cân bằng ranh giới thay vì chia nhỏ cực đoan.
+- [Kiến trúc Phần mềm là Gì và Tư duy của Kiến trúc sư](../00_introduction/01_what_is_architecture.md) — ba quy luật này cụ thể hóa khung **tư duy theo bối cảnh và Trade-off** được giới thiệu ở chương mở đầu.
+- [Cohesion, Coupling và Connascence](02_coupling_cohesion_connascence.md) — vận dụng **First Law** ở tầng cấu trúc: đạt **High Cohesion** và **Loose Coupling** luôn là bài toán cân bằng ranh giới thay vì chia nhỏ cực đoan.
+- [Architectural Characteristics](03_architectural_characteristics.md) — **First Law** và **Third Law** là cơ sở để chọn lọc số ít đặc tính quan trọng nhất và cân bằng các cặp xung đột theo bối cảnh.
 
 ---
+
 [← Back to README](README.md)

@@ -721,6 +721,12 @@ window.DOCS_MANIFEST = [
     "folder": "release/software_architecture/01_foundations"
   },
   {
+    "path": "release/software_architecture/01_foundations/03_architectural_characteristics.md",
+    "title": "Architectural Characteristics",
+    "category": "release",
+    "folder": "release/software_architecture/01_foundations"
+  },
+  {
     "path": "release/software_architecture/01_foundations/README.md",
     "title": "01. Foundations - Kiến thức Nền tảng",
     "category": "release",

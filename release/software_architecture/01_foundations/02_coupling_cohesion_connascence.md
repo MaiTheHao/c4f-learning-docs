@@ -10,12 +10,12 @@
 
 ## Ba Thước đo Cấu trúc Cốt lõi
 
-Để đánh giá chất lượng tổ chức mã nguồn thay vì phán đoán cảm tính, *Fundamentals of Software Architecture* hệ thống hóa ba đại lượng đo lường cốt lõi:
+Để đánh giá chất lượng tổ chức mã nguồn thay vì phán đoán cảm tính, _Fundamentals of Software Architecture_ hệ thống hóa ba đại lượng đo lường cốt lõi:
 
-| Thước đo | Trọng tâm đánh giá | Câu hỏi kiến trúc then chốt |
-| :--- | :--- | :--- |
-| **Cohesion** | Mức độ tập trung trách nhiệm bên trong một mô-đun. | Các phần tử bên trong có cùng phục vụ một mục đích thống nhất không? |
-| **Coupling** | Mức độ phụ thuộc lẫn nhau giữa các mô-đun. | Sửa mô-đun này có bắt buộc phải sửa mô-đun khác không? |
+| Thước đo        | Trọng tâm đánh giá                                  | Câu hỏi kiến trúc then chốt                                                     |
+| :-------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **Cohesion**    | Mức độ tập trung trách nhiệm bên trong một mô-đun.  | Các phần tử bên trong có cùng phục vụ một mục đích thống nhất không?            |
+| **Coupling**    | Mức độ phụ thuộc lẫn nhau giữa các mô-đun.          | Sửa mô-đun này có bắt buộc phải sửa mô-đun khác không?                          |
 | **Connascence** | Bản chất và cường độ ràng buộc giữa các thành phần. | Dạng ràng buộc nào đang gắn chặt hai thành phần, và giảm độ mạnh của nó ra sao? |
 
 Ba thước đo này bổ trợ cho nhau thay vì thay thế nhau. **Cohesion** nhìn vào bên trong một mô-đun, **Coupling** nhìn vào đường nối giữa các mô-đun, còn **Connascence** đi sâu hơn một bậc: nó mô tả bản chất của sự ràng buộc để phân biệt phụ thuộc lành mạnh với phụ thuộc dễ gãy khi có thay đổi.
@@ -38,9 +38,9 @@ Ràng buộc động khó phát hiện hơn nên nguy hiểm hơn: nó không l�
 
 Jim Weirich hệ thống hóa cách xử lý **Connascence** thành hai quy tắc thực hành:
 
-| Quy tắc | Nội dung | Hệ quả thực hành |
-| :--- | :--- | :--- |
-| **Rule of Degree** | Ưu tiên refactor **Connascence** mạnh về dạng yếu hơn. | Thay số ma thuật rải rác bằng hằng số có tên (chuyển từ ràng buộc *Meaning* sang *Name*). |
+| Quy tắc              | Nội dung                                                 | Hệ quả thực hành                                                                                                |
+| :------------------- | :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| **Rule of Degree**   | Ưu tiên refactor **Connascence** mạnh về dạng yếu hơn.   | Thay các **magic number** rải rác bằng hằng số có tên (chuyển từ ràng buộc **Meaning** sang **Name**). |
 | **Rule of Locality** | Khoảng cách càng xa, dạng **Connascence** phải càng yếu. | Trong cùng mô-đun có thể chấp nhận ràng buộc mạnh; qua ranh giới mô-đun hay service chỉ nên dùng dạng yếu nhất. |
 
 > [!NOTE]
@@ -52,8 +52,10 @@ Giá trị thực tiễn của **Connascence** nằm ở thứ tự ưu tiên. H
 
 ## Liên quan
 
-*   [Bối cảnh Trong Kiến trúc Phần mềm](../00_introduction/02_architectural_context.md) — cùng trục **Trade-off theo bối cảnh**: mức độ tách rời hay gom nhóm phải xuất phát từ ràng buộc thực tế thay vì công thức cố định.
-*   [Ba Quy luật Kiến trúc Bất biến](01_laws_of_architecture.md) — vận dụng **First Law** ở tầng cấu trúc: đạt **High Cohesion** và **Loose Coupling** là bài toán cân bằng ranh giới giữa cô lập và chi phí phối hợp.
+- [Bối cảnh Trong Kiến trúc Phần mềm](../00_introduction/02_architectural_context.md) — cùng trục **Trade-off theo bối cảnh**: mức độ tách rời hay gom nhóm phải xuất phát từ ràng buộc thực tế thay vì công thức cố định.
+- [Ba Quy luật Kiến trúc Bất biến](01_laws_of_architecture.md) — vận dụng **First Law** ở tầng cấu trúc: đạt **High Cohesion** và **Loose Coupling** là bài toán cân bằng ranh giới giữa cô lập và chi phí phối hợp.
+- [Architectural Characteristics](03_architectural_characteristics.md) — ba thước đo này là nền tảng trực tiếp để hiện thực hóa nhóm **Structural Characteristics** như **Modularity**, **Maintainability** và **Testability**.
 
 ---
+
 [← Back to README](README.md)
