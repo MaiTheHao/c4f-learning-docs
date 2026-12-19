@@ -163,7 +163,7 @@
   },
   {
     "path": "release/design_patterns/README.md",
-    "title": "Mục Lục Tài Liệu Design Patterns & OOP",
+    "title": "Design Patterns & OOP",
     "category": "release",
     "folder": "release/design_patterns"
   },
@@ -260,6 +260,12 @@
   {
     "path": "release/design_patterns/oop/inheritance.md",
     "title": "Kế Thừa (Inheritance)",
+    "category": "release",
+    "folder": "release/design_patterns/oop"
+  },
+  {
+    "path": "release/design_patterns/oop/overview.md",
+    "title": "Tổng Quan OOP & Lịch Sử Programming Paradigms",
     "category": "release",
     "folder": "release/design_patterns/oop"
   },
@@ -679,151 +685,55 @@
   },
   {
     "path": "release/software_architecture/README.md",
-    "title": "Software Architecture - Kiến Trúc Phần Mềm",
+    "title": "Software Architecture - Kiến trúc Phần mềm",
     "category": "release",
     "folder": "release/software_architecture"
   },
   {
-    "path": "release/software_architecture/00_introduction/01_architectural_context.md",
-    "title": "Bối Cảnh Trong Kiến Trúc Phần Mềm",
+    "path": "release/software_architecture/00_introduction/01_what_is_architecture.md",
+    "title": "Kiến trúc Phần mềm là Gì và Tư duy của Kiến trúc sư",
     "category": "release",
     "folder": "release/software_architecture/00_introduction"
   },
   {
-    "path": "release/software_architecture/00_introduction/02_laws_and_expectations.md",
-    "title": "Quy Luật Kiến Trúc & Kỳ Vọng Năng Lực",
+    "path": "release/software_architecture/00_introduction/02_architectural_context.md",
+    "title": "Bối cảnh Trong Kiến trúc Phần mềm",
     "category": "release",
     "folder": "release/software_architecture/00_introduction"
   },
   {
     "path": "release/software_architecture/00_introduction/README.md",
-    "title": "Software Architecture Fundamentals - Kiến Trúc Phần Mềm Cơ Bản",
+    "title": "00. Introduction - Mở đầu về Kiến trúc Phần mềm",
     "category": "release",
     "folder": "release/software_architecture/00_introduction"
   },
   {
-    "path": "release/software_architecture/01_modularity/01_introduction.md",
-    "title": "Modularity Trong Kiến trúc Phần mềm",
+    "path": "release/software_architecture/01_foundations/01_laws_of_architecture.md",
+    "title": "Ba Quy luật Kiến trúc Bất biến",
     "category": "release",
-    "folder": "release/software_architecture/01_modularity"
+    "folder": "release/software_architecture/01_foundations"
   },
   {
-    "path": "release/software_architecture/01_modularity/README.md",
-    "title": "Modularity - Tính Mô-đun Trong Kiến Trúc Phần Mềm",
+    "path": "release/software_architecture/01_foundations/02_coupling_cohesion_connascence.md",
+    "title": "Cohesion, Coupling và Connascence",
     "category": "release",
-    "folder": "release/software_architecture/01_modularity"
+    "folder": "release/software_architecture/01_foundations"
   },
   {
-    "path": "release/software_architecture/02_architectural_characteristics/01_introduction.md",
-    "title": "Giới thiệu Architectural Characteristics",
+    "path": "release/software_architecture/01_foundations/README.md",
+    "title": "01. Foundations - Kiến thức Nền tảng",
     "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/02_classification.md",
-    "title": "Phân loại Đặc tính Kiến trúc",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/03_explicit_implicit_composite.md",
-    "title": "Explicit, Implicit và Composite",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/04_scope_and_quantum.md",
-    "title": "Phạm vi Áp dụng và Architectural Quantum",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/05_tradeoffs_and_governance.md",
-    "title": "Trade-off và Quản trị Kiến trúc",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/README.md",
-    "title": "Architectural Characteristics - Đặc tính Kiến trúc",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics"
-  },
-  {
-    "path": "release/software_architecture/02_architectural_characteristics/characteristics/fault_tolerance.md",
-    "title": "Fault Tolerance",
-    "category": "release",
-    "folder": "release/software_architecture/02_architectural_characteristics/characteristics"
-  },
-  {
-    "path": "release/software_architecture/03_components/01_introduction.md",
-    "title": "Component Trong Kiến Trúc Phần Mềm",
-    "category": "release",
-    "folder": "release/software_architecture/03_components"
-  },
-  {
-    "path": "release/software_architecture/03_components/02_component_based_thinking.md",
-    "title": "Lối tư duy Component",
-    "category": "release",
-    "folder": "release/software_architecture/03_components"
-  },
-  {
-    "path": "release/software_architecture/03_components/03_benefits.md",
-    "title": "Component Giải quyết Vấn đề gì",
-    "category": "release",
-    "folder": "release/software_architecture/03_components"
-  },
-  {
-    "path": "release/software_architecture/03_components/04_challenges.md",
-    "title": "Vấn đề và Thách thức khi làm việc với Component",
-    "category": "release",
-    "folder": "release/software_architecture/03_components"
-  },
-  {
-    "path": "release/software_architecture/03_components/README.md",
-    "title": "Components - Thành phần Trong Kiến Trúc Phần Mềm",
-    "category": "release",
-    "folder": "release/software_architecture/03_components"
-  },
-  {
-    "path": "release/software_architecture/04_architecture_styles/01_introduction.md",
-    "title": "Architecture Styles Trong Kiến Trúc Phần Mềm",
-    "category": "release",
-    "folder": "release/software_architecture/04_architecture_styles"
-  },
-  {
-    "path": "release/software_architecture/04_architecture_styles/02_monolithic_styles.md",
-    "title": "Các Monolithic Architecture Styles",
-    "category": "release",
-    "folder": "release/software_architecture/04_architecture_styles"
-  },
-  {
-    "path": "release/software_architecture/04_architecture_styles/03_distributed_styles.md",
-    "title": "Các Distributed Architecture Styles",
-    "category": "release",
-    "folder": "release/software_architecture/04_architecture_styles"
-  },
-  {
-    "path": "release/software_architecture/04_architecture_styles/04_comparison.md",
-    "title": "Ma trận Đối chiếu Architecture Styles",
-    "category": "release",
-    "folder": "release/software_architecture/04_architecture_styles"
-  },
-  {
-    "path": "release/software_architecture/04_architecture_styles/README.md",
-    "title": "Architecture Styles - Phong cách Kiến trúc Phần mềm",
-    "category": "release",
-    "folder": "release/software_architecture/04_architecture_styles"
+    "folder": "release/software_architecture/01_foundations"
   },
   {
     "path": "release/web_apis/README.md",
-    "title": "Web APIs: REST, WebSocket và gRPC",
+    "title": "Web APIs: REST, WebSocket, SSE, WebRTC và gRPC",
     "category": "release",
     "folder": "release/web_apis"
   },
   {
     "path": "release/web_apis/comparison.md",
-    "title": "So sánh REST, gRPC và WebSocket: Chọn Đúng Công cụ",
+    "title": "So sánh REST, WebSocket, SSE, WebRTC và gRPC: Chọn Đúng Công cụ",
     "category": "release",
     "folder": "release/web_apis"
   },
@@ -892,6 +802,54 @@
     "title": "RESTful API: Từ Kiến trúc đến Thực tiễn",
     "category": "release",
     "folder": "release/web_apis/restful_api"
+  },
+  {
+    "path": "release/web_apis/sse/01_what_is_sse.md",
+    "title": "SSE là gì và Vì sao nó Tồn tại",
+    "category": "release",
+    "folder": "release/web_apis/sse"
+  },
+  {
+    "path": "release/web_apis/sse/02_event_stream_and_transport.md",
+    "title": "Giao thức SSE: Event Stream, Reconnect và Transport",
+    "category": "release",
+    "folder": "release/web_apis/sse"
+  },
+  {
+    "path": "release/web_apis/sse/03_practice_and_tradeoffs.md",
+    "title": "SSE trong Thực tế: Scale, Bảo mật và Trade-off",
+    "category": "release",
+    "folder": "release/web_apis/sse"
+  },
+  {
+    "path": "release/web_apis/sse/README.md",
+    "title": "Server-Sent Events: Kênh Đẩy Một Chiều trên HTTP",
+    "category": "release",
+    "folder": "release/web_apis/sse"
+  },
+  {
+    "path": "release/web_apis/webrtc/01_what_is_webrtc.md",
+    "title": "WebRTC là gì và Vì sao nó Tồn tại",
+    "category": "release",
+    "folder": "release/web_apis/webrtc"
+  },
+  {
+    "path": "release/web_apis/webrtc/02_signaling_ice_and_media.md",
+    "title": "Cơ chế WebRTC: Signaling, ICE và Media Transport",
+    "category": "release",
+    "folder": "release/web_apis/webrtc"
+  },
+  {
+    "path": "release/web_apis/webrtc/03_practice_and_tradeoffs.md",
+    "title": "WebRTC trong Thực tế: P2P, SFU và Trade-off",
+    "category": "release",
+    "folder": "release/web_apis/webrtc"
+  },
+  {
+    "path": "release/web_apis/webrtc/README.md",
+    "title": "WebRTC: Truyền thông Thời gian thực giữa các Peer",
+    "category": "release",
+    "folder": "release/web_apis/webrtc"
   },
   {
     "path": "release/web_apis/websocket/01_what_is_websocket.md",

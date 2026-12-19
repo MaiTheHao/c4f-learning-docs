@@ -1,4 +1,4 @@
-# Software Architecture Fundamentals - Kiến Trúc Phần Mềm Cơ Bản
+# 00. Introduction - Mở đầu về Kiến trúc Phần mềm
 
 ## Table of Contents
 
@@ -9,16 +9,19 @@
 
 ## Abstract
 
-Kiến trúc phần mềm là nghệ thuật định hình hệ thống dựa trên bối cảnh thực tế thay vì lý thuyết thuần túy, chịu sự chi phối chặt chẽ bởi các ràng buộc về kinh tế hạ tầng, công nghệ sẵn có và năng lực tổ chức. Sự chuyển dịch từ mô hình dùng chung sang các kiến trúc phân tán hiện đại là minh chứng rõ nét cho thấy tính khả thi của một giải pháp phụ thuộc phần lớn vào chi phí và sự phát triển của mã nguồn mở cùng văn hóa tự động hóa **DevOps**. 
-
-Quá trình ra quyết định kiến trúc được dẫn dắt bởi ba quy luật nền tảng: mọi lựa chọn đều là sự đánh đổi (**Trade-off**) nhằm tìm ra phương án ít tệ nhất (**Least Worst Architecture**); lý do đằng sau quyết định (**"Why is more important than how"**) luôn quan trọng hơn công nghệ triển khai; và các giải pháp luôn nằm trên một dải quang phổ đòi hỏi người thiết kế phải định vị được điểm cân bằng (**Sweet Spot**) phù hợp. Để hiện thực hóa vai trò chiến lược, kiến trúc sư không chỉ cần đáp ứng toàn diện tám kỳ vọng năng lực—từ chiều rộng kỹ thuật (**Technical Breadth**), tư duy nghiệp vụ đến kỹ năng điều hướng tổ chức—mà còn phải duy trì sức sống cấu trúc thông qua các công cụ tự động hóa như **Fitness Functions**, bảo đảm hệ thống luôn vận hành bền vững trước áp lực biến đổi liên tục.
+Chương mở đầu dẫn dắt người đọc tiếp cận kiến trúc phần mềm từ góc nhìn tổng quan và tư duy thực chiến, thay vì bắt đầu ngay bằng công nghệ hay mô hình triển khai. Nội dung làm rõ bốn chiều cấu thành kiến trúc, sự khác biệt giữa **Behavior** và **Structure**, đồng thời lý giải vì sao mọi quyết định kỹ thuật chỉ có ý nghĩa khi đặt trong bối cảnh kinh tế hạ tầng, mã nguồn mở và **DevOps** của từng thời kỳ.
 
 ---
 
 ## Danh mục Tài liệu
 
-1. **[01. Bối cảnh Kiến trúc](01_architectural_context.md)**: Phân tích các ràng buộc kinh tế hạ tầng, cuộc cách mạng mã nguồn mở và **DevOps** đã biến các phong cách kiến trúc phân tán từ bất khả thi trở thành tiêu chuẩn hiện đại.
-2. **[02. Quy luật Kiến trúc & Kỳ vọng Năng lực](02_laws_and_expectations.md)**: Hệ thống 3 quy luật **Trade-off** bất biến, dải quang phổ quyết định thực chiến (loại bỏ tư duy áp đặt đúng hoặc sai), khung 8 kỳ vọng vai trò cốt lõi và định nghĩa, mục đích, mục tiêu của **Fitness Functions**.
+### Kiến trúc Phần mềm là Gì và Tư duy của Kiến trúc sư
 
+Tổng hợp bốn chiều cốt lõi của kiến trúc phần mềm, so sánh giá trị ngắn hạn của **Behavior** với giá trị dài hạn của **Structure**, và thiết lập ba nguyên tắc tư duy theo bối cảnh, **Trade-off** và dải quang phổ. [Xem chi tiết bài 01](01_what_is_architecture.md).
 
-[← Quay lại Software Architecture](../README.md)
+### Bối cảnh Trong Kiến trúc Phần mềm
+
+Phân tích tác động của chi phí hạ tầng, giấy phép phần mềm thương mại, sự trỗi dậy của mã nguồn mở và văn hóa **DevOps** đến tính khả thi của các kiến trúc phân tán hiện đại. [Xem chi tiết bài 02](02_architectural_context.md).
+
+---
+[← Back to README](../README.md)
