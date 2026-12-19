@@ -1,80 +1,81 @@
 # Phân biệt ID Token và Access Token
 
-Tài liệu này phân tích so sánh chuyên sâu sự khác biệt bản chất giữa **ID Token** và **Access Token** về mặt mục tiêu thiết kế, đối tượng thụ hưởng (Audience), tính trong suốt đọc ghi (Opaque), và bảng so sánh tổng hợp chi tiết nhằm giúp kiến trúc sư phần mềm tránh các lỗi thiết kế bảo mật tai hại.
+## Table of Contents
 
-## Mục lục
+- [1. Mục tiêu và bản chất của Access Token](#1-mục-tiêu-và-bản-chất-của-access-token)
+- [2. Mục tiêu và bản chất của ID Token](#2-mục-tiêu-và-bản-chất-của-id-token)
+- [3. Khác biệt cốt lõi về Audience](#3-khác-biệt-cốt-lõi-về-audience)
+- [4. Định dạng và tính Opaque](#4-định-dạng-và-tính-opaque)
+- [5. Bảng so sánh tổng hợp chi tiết](#5-bảng-so-sánh-tổng-hợp-chi-tiết)
+- [6. Tổng kết](#6-tổng-kết)
 
-1. [Mục tiêu và Bản chất của Access Token](#1-mục-tiêu-và-bản-chất-của-access-token)
-2. [Mục tiêu và Bản chất của ID Token](#2-mục-tiêu-và-bản-chất-của-id-token)
-3. [Khác biệt cốt lõi về Đối tượng thụ hưởng (Audience)](#3-khác-biệt-cốt-lõi-về-đối-tượng-thụ-hưởng-audience)
-4. [Định dạng và Tính Opaque (Black Box)](#4-định-dạng-và-tính-opaque-black-box)
-5. [Bảng So sánh Tổng hợp chi tiết](#5-bảng-so-sánh-tổng-hợp-chi-tiết)
-6. [Tổng kết](#6-tổng-kết)
-
----
-
-## 1. Mục tiêu và Bản chất của Access Token
-
-**Access Token** là một chiếc **Thẻ thông hành / Thẻ khóa (Keycard)** được cấp cho ứng dụng khách (Client) để nó có quyền gọi các API bảo mật tại Resource Server thay mặt cho người dùng.
-
-*   **Chức năng phân quyền:** Trả lời cho câu hỏi: *"Ứng dụng này có quyền thực hiện hành động X (đọc/ghi) trên tài nguyên Y hay không?"*
-*   **Nguyên tắc thiết kế Opaque:** Đối với ứng dụng khách, Access Token bắt buộc phải được đối xử như một **chuỗi ký tự mờ đục (Opaque String / Black Box)**. Ứng dụng khách **không cần và tuyệt đối không được phép** cố gắng giải mã, phân tích hoặc đọc nội dung bên trong Access Token. Ứng dụng chỉ có duy nhất một nhiệm vụ: đính kèm token này vào Authorization Header khi gọi API.
+Tài liệu này phân tích khác biệt bản chất giữa **ID Token** và **Access Token** về mục tiêu thiết kế, **Audience**, tính **Opaque**, và tổng hợp bảng so sánh nhằm giúp kiến trúc sư phần mềm tránh các lỗi thiết kế bảo mật.
 
 ---
 
-## 2. Mục tiêu và Bản chất của ID Token
+## 1. Mục tiêu và bản chất của Access Token
 
-**ID Token** là một chiếc **Hộ chiếu / Chứng minh nhân dân** kỹ thuật số được cấp cho ứng dụng khách (Client) để xác thực và cung cấp thông tin nhận dạng của người dùng vừa đăng nhập.
+**Access Token** là một thẻ thông hành kỹ thuật số cấp cho **Client** để gọi các API bảo mật tại **Resource Server** thay mặt cho người dùng.
 
-*   **Chức năng xác thực:** Trả lời cho câu hỏi: *"Người đang sử dụng ứng dụng này là ai? Tên, email, avatar của họ là gì?"*
-*   **Thiết kế trong suốt:** ID Token được thiết kế đặc thù để **ứng dụng khách trực tiếp giải mã, xác thực chữ ký và đọc thông tin** bên trong Payload (như claims `sub`, `name`, `email`) nhằm phục vụ việc kết xuất giao diện và tạo phiên làm việc cục bộ.
+*   **Chức năng phân quyền:** Trả lời câu hỏi *"Ứng dụng này có quyền thực hiện hành động X (đọc/ghi) trên tài nguyên Y hay không?"*
+*   **Nguyên tắc thiết kế Opaque:** Đối với ứng dụng khách, **Access Token** bắt buộc phải được đối xử như một **Opaque String** (hộp đen). Ứng dụng khách **không cần và tuyệt đối không được phép** cố gắng giải mã, phân tích hoặc đọc nội dung bên trong **Access Token**. Ứng dụng chỉ có một nhiệm vụ: đính kèm token vào header `Authorization` khi gọi API.
 
 ---
 
-## 3. Khác biệt cốt lõi về Đối tượng thụ hưởng (Audience)
+## 2. Mục tiêu và bản chất của ID Token
 
-Khác biệt mật mã học sâu sắc nhất giữa hai loại token nằm ở thuộc tính **Audience (`aud` claim)** - xác định đối tượng hợp pháp có quyền đọc và kiểm tra token:
+**ID Token** là một hộ chiếu kỹ thuật số cấp cho **Client** để xác thực và cung cấp thông tin nhận dạng của người dùng vừa đăng nhập.
 
-*   **Audience của ID Token là Ứng dụng Khách (Client):** Auth Server ký ID Token và chỉ định đích danh `aud` chính là `client_id` của ứng dụng của bạn. Ứng dụng khách là người trực tiếp giải mã và tiêu thụ token này.
-*   **Audience của Access Token là Máy chủ Tài nguyên (Resource Server / API):** Access Token được phát ra để gửi tới API Server. Chỉ có API Server mới có quyền giải mã và kiểm tra tính hợp lệ của token này.
+*   **Chức năng xác thực:** Trả lời câu hỏi *"Người đang sử dụng ứng dụng này là ai? Tên, email, avatar của họ là gì?"*
+*   **Thiết kế trong suốt:** **ID Token** được thiết kế để **ứng dụng khách trực tiếp giải mã, xác thực chữ ký và đọc thông tin** bên trong Payload (như các claim `sub`, `name`, `email`) nhằm kết xuất giao diện và tạo phiên làm việc cục bộ.
+
+---
+
+## 3. Khác biệt cốt lõi về Audience
+
+Khác biệt mật mã học sâu sắc nhất giữa hai loại token nằm ở thuộc tính **Audience** (`aud` claim), xác định đối tượng hợp pháp có quyền đọc và kiểm tra token:
+
+*   **Audience của ID Token là Client:** **Authorization Server** ký **ID Token** và chỉ định `aud` chính là `client_id` của ứng dụng. Ứng dụng khách trực tiếp giải mã và tiêu thụ token này.
+*   **Audience của Access Token là Resource Server:** **Access Token** được phát ra để gửi tới **Resource Server**. Chỉ **Resource Server** mới có quyền giải mã và kiểm tra tính hợp lệ của token này.
 
 > [!WARNING]
-> **Lỗ hổng bảo mật nghiêm trọng do nhầm lẫn vai trò Token:**
-> Nhiều nhà phát triển mắc sai lầm chí mạng khi lấy **ID Token gửi lên API Server** để xác thực quyền gọi API, hoặc lấy **Access Token giải mã để đọc danh tính** người dùng cục bộ. 
-> Việc sử dụng sai vai trò token sẽ phá vỡ các rào cản phân quyền, dẫn đến lỗ hổng leo thang đặc quyền hoặc mạo danh tài khoản cực kỳ nguy hiểm.
+> **Lỗ hổng bảo mật do nhầm lẫn vai trò token:**
+> Nhiều nhà phát triển mắc sai lầm khi lấy **ID Token gửi lên Resource Server** để xác thực quyền gọi API, hoặc lấy **Access Token giải mã để đọc danh tính** người dùng cục bộ.
+> Việc sử dụng sai vai trò token phá vỡ các rào cản phân quyền, dẫn đến lỗ hổng leo thang đặc quyền hoặc mạo danh tài khoản.
 
 ---
 
-## 4. Định dạng và Tính Opaque (Black Box)
+## 4. Định dạng và tính Opaque
 
-*   **ID Token:** Bắt buộc 100% phải tuân thủ định dạng **JSON Web Token (JWT)** đã được ký số bảo mật theo đặc tả OIDC.
-*   **Access Token:** Đặc tả OAuth 2.0 **hoàn toàn không quy định bất kỳ định dạng cụ thể nào** cho Access Token.
-    *   Auth Server có thể cấp phát Access Token dưới dạng một chuỗi ngẫu nhiên vô nghĩa (Opaque Token / Reference Token). API sẽ phải gọi ngầm về Auth Server để kiểm tra hiệu lực.
-    *   Auth Server cũng có thể cấp phát Access Token dưới dạng JWT chứa chữ ký số (Self-contained Token) để API tự giải mã offline.
-    *   **Nguyên tắc vàng:** Cho dù Access Token có là JWT đi chăng nữa, ứng dụng khách vẫn phải coi nó là opaque và tuyệt đối không được đọc nội dung bên trong nó.
+*   **ID Token:** Bắt buộc 100% tuân thủ định dạng **JSON Web Token (JWT)** đã được ký số theo đặc tả OIDC.
+*   **Access Token:** Đặc tả OAuth 2.0 **không quy định định dạng cụ thể nào** cho **Access Token**.
+    *   **Authorization Server** có thể cấp **Access Token** dưới dạng **Opaque Token** hoặc **Reference Token** (chuỗi ngẫu nhiên vô nghĩa). Khi đó **Resource Server** phải gọi ngầm về **Authorization Server** để kiểm tra hiệu lực.
+    *   **Authorization Server** cũng có thể cấp **Access Token** dưới dạng **JWT** chứa chữ ký số (**Self-contained Token**) để **Resource Server** tự giải mã offline.
+    *   **Nguyên tắc vàng:** Dù **Access Token** có là **JWT**, ứng dụng khách vẫn phải coi nó là opaque và tuyệt đối không được đọc nội dung bên trong.
 
 ---
 
-## 5. Bảng So sánh Tổng hợp chi tiết
+## 5. Bảng so sánh tổng hợp chi tiết
 
-Dưới đây là bảng đối chiếu toàn diện giúp bạn phân biệt rõ ràng hai loại token này:
+Bảng dưới đây đối chiếu toàn diện hai loại token:
 
-| Tiêu chí So sánh | **ID Token (OIDC)** | **Access Token (OAuth 2.0)** |
+| Tiêu chí so sánh | **ID Token (OIDC)** | **Access Token (OAuth 2.0)** |
 | :--- | :--- | :--- |
-| **Mục đích sử dụng** | Xác thực danh tính (Authentication) - *"Bạn là ai?"* | Ủy quyền truy cập API (Authorization) - *"Bạn có quyền làm gì?"* |
-| **Đối tượng tiêu thụ (`aud`)** | **Ứng dụng Khách (Client)**. | **Máy chủ Tài nguyên (Resource Server / API)**. |
-| **Client có được đọc?** | **Có**. Client bắt buộc phải giải mã và đọc thông tin. | **Không**. Client phải đối xử như một hộp đen (Opaque string). |
-| **Định dạng bắt buộc** | Bắt buộc là **JWT**. | Tùy chọn (Opaque String hoặc JWT). |
-| **Ví dụ đời thực** | Hộ chiếu / Chứng minh nhân dân cá nhân. | Thẻ từ mở cửa phòng khách sạn. |
-| **Các Claim đặc trưng** | `sub`, `name`, `email`, `picture`. | `scopes` (phạm vi quyền như `read`, `write`). |
+| **Mục đích sử dụng** | Authentication, trả lời *"Bạn là ai?"* | Authorization, trả lời *"Bạn có quyền làm gì?"* |
+| **Đối tượng tiêu thụ (`aud`)** | **Client**. | **Resource Server**. |
+| **Client có được đọc?** | **Có**. Client bắt buộc giải mã và đọc thông tin. | **Không**. Client phải đối xử như **Opaque String**. |
+| **Định dạng bắt buộc** | Bắt buộc là **JWT**. | Tùy chọn: **Opaque String** hoặc **JWT**. |
+| **Ví dụ đời thực** | Hộ chiếu hoặc chứng minh nhân dân cá nhân. | Thẻ từ mở cửa phòng khách sạn. |
+| **Các claim đặc trưng** | `sub`, `name`, `email`, `picture`. | `scope` (như `read`, `write`). |
 
 ---
 
 ## 6. Tổng kết
 
-*   **Không nhầm lẫn:** Access Token dành cho API; ID Token dành cho Client.
-*   **Opaque Access Token:** Giữ nguyên tắc hộp đen đối với Access Token trên Client để tránh các ràng buộc logic mã nguồn lỗi thời khi định dạng Access Token thay đổi trên server.
-*   **Nhiệm vụ tiếp theo:** Trong bài học kế tiếp, chúng ta sẽ hướng dẫn cách thức Client cấu hình request để xin cấp phát đồng thời cả hai loại token này từ Authorization Server.
+*   **Không nhầm lẫn:** **Access Token** dành cho API; **ID Token** dành cho Client.
+*   **Opaque Access Token:** Giữ nguyên tắc hộp đen đối với **Access Token** trên Client để tránh ràng buộc logic mã nguồn khi định dạng **Access Token** thay đổi trên server.
+*   **Nhiệm vụ tiếp theo:** Bài học kế tiếp hướng dẫn cách Client cấu hình request để xin cấp đồng thời cả hai loại token từ **Authorization Server**.
 
 ---
-[← Quay lại mục lục](../README.md)
+
+[← Back to README](../README.md)

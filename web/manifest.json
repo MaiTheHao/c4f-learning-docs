@@ -577,73 +577,73 @@
   },
   {
     "path": "release/security/oauth/api_security_concepts/app_identity.md",
-    "title": "Định danh Ứng dụng (Application Identity) trong OAuth 2.0",
+    "title": "Định danh ứng dụng trong OAuth 2.0",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
     "path": "release/security/oauth/api_security_concepts/application_types.md",
-    "title": "Các Loại Ứng Dụng (Client Types) trong OAuth 2.0",
+    "title": "Các loại Client trong OAuth 2.0",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
-    "path": "release/security/oauth/api_security_concepts/front_channel_&_back_channel.md",
-    "title": "Phân biệt Kênh Truyền dữ liệu: Front Channel và Back Channel",
+    "path": "release/security/oauth/api_security_concepts/front_channel_and_back_channel.md",
+    "title": "Phân biệt Front Channel và Back Channel",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
     "path": "release/security/oauth/api_security_concepts/oauth_clients.md",
-    "title": "Giới thiệu về Các loại OAuth Clients",
+    "title": "Giới thiệu về các loại OAuth Clients",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
     "path": "release/security/oauth/api_security_concepts/roles_permissions.md",
-    "title": "Các Vai trò trong OAuth 2.0",
+    "title": "Các vai trò trong OAuth 2.0",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
     "path": "release/security/oauth/api_security_concepts/user_consent.md",
-    "title": "Sự đồng ý của người dùng (User Consent) trong OAuth",
+    "title": "User Consent trong OAuth 2.0",
     "category": "release",
     "folder": "release/security/oauth/api_security_concepts"
   },
   {
     "path": "release/security/oauth/oauth_for_server_side_app/authorization_code_flow_for_web_application.md",
-    "title": "Luồng Mã Ủy quyền cho Web Application (Server-Side)",
+    "title": "Authorization Code Flow cho Web Application (server-side)",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_server_side_app"
   },
   {
     "path": "release/security/oauth/oauth_for_server_side_app/registering.md",
-    "title": "Quy trình Đăng ký OAuth Client",
+    "title": "Quy trình đăng ký OAuth Client",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_server_side_app"
   },
   {
     "path": "release/security/oauth/oauth_for_spa/authorization_code_flow_for_spa.md",
-    "title": "Luồng Mã Ủy quyền cho Single Page Application (SPA)",
+    "title": "Authorization Code Flow cho Single Page Application (SPA)",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_spa"
   },
   {
     "path": "release/security/oauth/oauth_for_spa/problem_with_browser_env.md",
-    "title": "Giới hạn Môi trường Trình duyệt (Browser Environment Constraints)",
+    "title": "Giới hạn của môi trường trình duyệt",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_spa"
   },
   {
     "path": "release/security/oauth/oauth_for_spa/protecting_browser_with_backend.md",
-    "title": "Mô hình Backend-for-Frontend (BFF) bảo vệ Trình duyệt",
+    "title": "Mô hình Backend-for-Frontend (BFF) bảo vệ trình duyệt",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_spa"
   },
   {
     "path": "release/security/oauth/oauth_for_spa/protecting_token_in_browser.md",
-    "title": "Các Phương pháp Bảo vệ Token trong Trình duyệt",
+    "title": "Các phương pháp bảo vệ token trong trình duyệt",
     "category": "release",
     "folder": "release/security/oauth/oauth_for_spa"
   },
@@ -655,19 +655,19 @@
   },
   {
     "path": "release/security/oauth/openidconnect/hybrid_openid_connect_flow.md",
-    "title": "Luồng Hỗn hợp trong OpenID Connect (OIDC Hybrid Flow)",
+    "title": "Luồng Hybrid trong OpenID Connect (OIDC Hybrid Flow)",
     "category": "release",
     "folder": "release/security/oauth/openidconnect"
   },
   {
     "path": "release/security/oauth/openidconnect/obtaining_an_id_token.md",
-    "title": "Quy trình Thu nhận ID Token (Obtaining ID Token)",
+    "title": "Quy trình thu nhận ID Token",
     "category": "release",
     "folder": "release/security/oauth/openidconnect"
   },
   {
     "path": "release/security/oauth/openidconnect/validating_and_using_an_id_token.md",
-    "title": "Quy trình Xác thực và Sử dụng ID Token",
+    "title": "Quy trình xác thực và sử dụng ID Token",
     "category": "release",
     "folder": "release/security/oauth/openidconnect"
   },

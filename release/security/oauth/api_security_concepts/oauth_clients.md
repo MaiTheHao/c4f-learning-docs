@@ -1,60 +1,62 @@
-# Giới thiệu về Các loại OAuth Clients
+# Giới thiệu về các loại OAuth Clients
 
-Tài liệu này cung cấp cái nhìn tổng quan về **OAuth Clients** (Ứng dụng Khách) dưới góc nhìn của nhà phát triển phần mềm, phân loại các môi trường ứng dụng thực tế và chuẩn bị nền tảng kiến thức trước khi đi vào chi tiết các luồng mật mã.
+## Table of Contents
 
-## Mục lục
+- [1. Khái niệm OAuth Clients](#1-khái-niệm-oauth-clients)
+- [2. Các môi trường chạy của Client](#2-các-môi-trường-chạy-của-client)
+- [3. Tư duy phát triển Client và phát triển Server](#3-tư-duy-phát-triển-client-và-phát-triển-server)
+- [4. Lộ trình các bài học tiếp theo](#4-lộ-trình-các-bài-học-tiếp-theo)
+- [5. Tổng kết](#5-tổng-kết)
 
-1. [Khái niệm OAuth Clients](#1-khái-niệm-oauth-clients)
-2. [Các môi trường chạy của Ứng dụng Khách](#2-các-môi-trường-chạy-của-ứng-dụng-khách)
-3. [Tư duy Phát triển Client vs Phát triển Server](#3-tư-duy-phát-triển-client-vs-phát-triển-server)
-4. [Lộ trình các bài học tiếp theo](#4-lộ-trình-các-bài-học-tiếp-theo)
-5. [Tổng kết](#5-tổng-kết)
+Tài liệu này cung cấp góc nhìn tổng quan về **OAuth Clients** từ phía nhà phát triển phần mềm, phân loại các môi trường ứng dụng thực tế và chuẩn bị nền tảng kiến thức trước khi đi vào chi tiết các luồng mật mã.
 
 ---
 
 ## 1. Khái niệm OAuth Clients
 
-Trong đặc tả OAuth 2.0, thuật ngữ `**Client**` (Ứng dụng Khách) chỉ bất kỳ ứng dụng phần mềm nào có nhiệm vụ:
-1.  Khởi tạo yêu cầu xác thực và xin cấp quyền từ Người dùng.
-2.  Nhận mã ủy quyền và đổi lấy **Access Token** từ Authorization Server.
-3.  Sử dụng Access Token để gọi các API bảo mật tại Resource Server thay mặt cho người dùng đầu cuối.
+Trong đặc tả OAuth 2.0, thuật ngữ `Client` chỉ bất kỳ ứng dụng phần mềm nào có nhiệm vụ:
+
+1.  Khởi tạo yêu cầu xác thực và xin cấp quyền từ người dùng.
+2.  Nhận **Authorization Code** và đổi lấy **Access Token** từ **Authorization Server**.
+3.  Sử dụng **Access Token** để gọi các API bảo mật tại **Resource Server** thay mặt cho người dùng đầu cuối.
 
 ---
 
-## 2. Các môi trường chạy của Ứng dụng Khách
+## 2. Các môi trường chạy của Client
 
-Mỗi môi trường chạy của ứng dụng khách đặt ra các thử thách bảo mật riêng biệt về khả năng lưu trữ thông tin nhạy cảm:
+Mỗi môi trường chạy của client đặt ra các thử thách bảo mật riêng về khả năng lưu trữ thông tin nhạy cảm:
 
-*   **Môi trường Server-Side Web Application:** Ứng dụng chạy trên Web Server (ví dụ: Spring Boot, NodeJS, Laravel). Có khả năng lưu trữ tuyệt mật Client Secret nhờ chạy đằng sau tường lửa của máy chủ.
-*   **Môi trường Trình duyệt (SPA):** Ứng dụng Single Page Application chạy trực tiếp bằng JavaScript trên trình duyệt của người dùng (ví dụ: React, Angular, Vue). Hoàn toàn không thể giữ bí mật.
-*   **Môi trường Thiết bị Di động & Native App:** Ứng dụng chạy trên iOS, Android, Desktop. Không thể bảo vệ Client Secret an toàn tuyệt đối.
-*   **Thiết bị bị Giới hạn (Limited Input Devices):** Các thiết bị IoT, Smart TV, Apple TV - không có bàn phím đầy đủ hoặc không có trình duyệt tích hợp để thực hiện luồng redirect thông thường.
+*   **Server-Side Web Application:** Ứng dụng chạy trên Web Server (ví dụ Spring Boot, NodeJS, Laravel) và có khả năng lưu trữ tuyệt mật **Client Secret** nhờ chạy đằng sau tường lửa của máy chủ.
+*   **Trình duyệt (SPA):** **Single Page Application** chạy trực tiếp bằng JavaScript trên trình duyệt của người dùng (ví dụ React, Angular, Vue), hoàn toàn không thể giữ bí mật.
+*   **Thiết bị di động và Native App:** Ứng dụng chạy trên iOS, Android, Desktop, không thể bảo vệ **Client Secret** an toàn tuyệt đối.
+*   **Limited Input Device:** Các thiết bị IoT, Smart TV, Apple TV không có bàn phím đầy đủ hoặc không có trình duyệt tích hợp để thực hiện luồng redirect thông thường.
 
 ---
 
-## 3. Tư duy Phát triển Client vs Phát triển Server
+## 3. Tư duy phát triển Client và phát triển Server
 
 > [!NOTE]
-> **Phân chia Trách nhiệm trong Dự án:**
-> *   **Trách nhiệm của Authorization Server:** Quyết định thời gian sống của token (Token Lifetime), chính sách gia hạn (Refresh Token Rotation), phạm vi quyền hạn được duyệt (Approved Scopes). Là nhà phát triển Client, bạn chỉ nhận các tham số này và tuân thủ, hoàn toàn không có quyền can thiệp hay thay đổi chúng từ phía Client.
-> *   **Trách nhiệm của OAuth Client:** Đảm bảo lưu trữ Access Token an toàn trên môi trường chạy của mình, tự động gửi yêu cầu gia hạn token khi hết hạn, bảo vệ an toàn Client Secret (nếu là Confidential Client) và làm sạch đầu vào Redirect URIs.
+> **Phân chia trách nhiệm trong dự án:**
+> *   **Trách nhiệm của Authorization Server:** Quyết định **Token Lifetime**, **Refresh Token Rotation** và **Approved Scopes**. Nhà phát triển Client chỉ nhận các tham số này và tuân thủ, không có quyền can thiệp hay thay đổi chúng từ phía Client.
+> *   **Trách nhiệm của OAuth Client:** Đảm bảo lưu trữ **Access Token** an toàn trên môi trường chạy của mình, tự động gửi yêu cầu gia hạn token khi hết hạn, bảo vệ an toàn **Client Secret** (nếu là **Confidential Client**) và làm sạch đầu vào **Redirect URI**.
 
 ---
 
 ## 4. Lộ trình các bài học tiếp theo
 
-Để chuẩn hóa và tối ưu hóa hệ thống bài học thực chiến, lộ trình sẽ được phân chia rõ ràng:
+Lộ trình các bài học thực chiến được phân chia rõ ràng:
 
-1.  **Chuyên đề Server-Side Web Application:** Tập trung hướng dẫn đăng ký Client bảo mật và thực thi chi tiết luồng *Authorization Code Flow* tiêu chuẩn có sử dụng Client Secret.
-2.  **Chuyên đề Single Page Application (SPA):** Tập trung vào việc giải quyết bài toán lỗ hổng trình duyệt bằng cách áp dụng *Authorization Code Flow kết hợp PKCE* và so sánh các phương pháp lưu trữ token HttpOnly Cookie vs LocalStorage.
-3.  **Chuyên đề OpenID Connect (OIDC):** Tìm hiểu sâu về ID Token, cách thu nhận và xác thực danh tính người dùng trên Client.
+1.  **Chuyên đề Server-Side Web Application:** Hướng dẫn đăng ký Client bảo mật và thực thi chi tiết **Authorization Code Flow** tiêu chuẩn có sử dụng **Client Secret**.
+2.  **Chuyên đề Single Page Application (SPA):** Giải quyết bài toán bảo mật trình duyệt bằng **Authorization Code Flow** kết hợp **PKCE** và so sánh các phương pháp lưu trữ token như **HttpOnly Cookie** với **LocalStorage**.
+3.  **Chuyên đề OpenID Connect (OIDC):** Tìm hiểu **ID Token**, cách thu nhận và xác thực danh tính người dùng trên Client.
 
 ---
 
 ## 5. Tổng kết
 
-*   Mỗi môi trường ứng dụng (Web, SPA, Mobile, IoT) bắt buộc phải sử dụng một luồng ủy quyền (Grant Type) chuyên biệt để đảm bảo an toàn tối đa.
-*   Nắm vững sự phân tách trách nhiệm giữa Client và Auth Server giúp bạn viết code gọn gàng, chuẩn chỉ và tối ưu hóa hiệu năng hệ thống.
+*   Mỗi môi trường ứng dụng (Web, SPA, Mobile, IoT) cần sử dụng **Grant Type** chuyên biệt để đảm bảo an toàn tối đa.
+*   Nắm vững sự phân tách trách nhiệm giữa Client và **Authorization Server** giúp bạn viết code gọn gàng và tối ưu hiệu năng hệ thống.
 
 ---
-[← Quay lại mục lục](../README.md)
+
+[← Back to README](../README.md)
