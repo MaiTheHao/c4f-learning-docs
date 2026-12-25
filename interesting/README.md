@@ -14,6 +14,7 @@ Triết lý ba tầng tri thức của kho tài liệu này:
 
 1. **Historical Breakthroughs** (Những bước ngoặt lịch sử của khoa học và công nghệ).
    - [Bài toán C10K & Bước ngoặt I/O Multiplexing](historical_breakthroughs/c10k_problem.md)
+   - [Lịch sử và Bước ngoặt Mật mã](historical_breakthroughs/cryptography_history.md)
 2. **Paradoxes & Thought Experiments** (Nghịch lý và thí nghiệm tưởng tượng thách thức trực giác).
 3. **Mind-Bending Concepts** (Các khái niệm xoắn não mở rộng biên giới nhận thức).
 4. **Engineering Curiosities** (Những điều tò mò, kỳ quặc trong thế giới kỹ thuật).

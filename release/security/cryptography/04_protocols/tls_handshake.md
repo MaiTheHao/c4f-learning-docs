@@ -87,6 +87,7 @@ Bỏ bước kiểm tra chứng chỉ làm bước 4 mất ý nghĩa: kẻ tấn
 * [Mã hóa lai](../01_foundations/hybrid_encryption.md) — khái niệm mô hình mà TLS hiện thực hóa: tầng bất đối xứng thiết lập khóa, tầng đối xứng bảo vệ dữ liệu.
 * [Chi tiết thuật toán RSA](../03_asymmetric/rsa.md) — vai trò cụ thể của RSA trong TLS 1.2 và lý do nó chuyển sang chữ ký trong TLS 1.3.
 * [Giao thức TLS (Transport Layer Security)](../../../computer_networking/06_overview_of_popular_networking_protocols/tls.md) — cùng một **TLS handshake** nhìn từ phía mạng máy tính: vị trí phân tầng và luồng triển khai thực tế của giao thức mà bài này phân tích ở góc độ mật mã.
+* [SSLv3 và Bước chuyển sang TLS](./ssl_v3_to_tls.md) — tiền thân SSLv3, record layer **MAC-then-Encrypt** và lý do tiến lên TLS 1.2/1.3.
 
 ---
 [← Back to README](README.md)

@@ -200,6 +200,8 @@ Trong thực tế, độ dài khóa được chọn dựa trên mức bảo mậ
 * [Chi tiết thuật toán AES](../02_symmetric/aes.md) — cùng chủ đề ba cỡ khóa và khối cố định `128 bit`, ở mức tính chất thuật toán.
 * [Chi tiết thuật toán RSA](../03_asymmetric/rsa.md) — cùng chủ đề đọc cỡ modulus và giới hạn dữ liệu, ở phía bất đối xứng.
 * [Mode of Operation và AEAD cho AES](../02_symmetric/aes_modes_aead.md) — cùng chủ đề xử lý thông điệp dài hơn một khối, đi vào từng mode và lỗi nonce.
+* [Checksum, Hàm băm và Ranh giới Toàn vẹn Dữ liệu](./checksum_and_hash.md) — đầu ra cố định, **collision resistance** và **hiệu ứng avalanche** của hàm băm, nối tiếp phần ví dụ hash.
+* [Lịch sử và Bước ngoặt Mật mã](../../../../interesting/historical_breakthroughs/cryptography_history.md) — câu chuyện phía sau **One-Time Pad**, kích thước khóa và nghịch lý sinh nhật.
 
 ---
 [← Back to README](README.md)

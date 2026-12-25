@@ -26,7 +26,7 @@
 Ba kết luận thực dụng:
 
 - **ECB không có chỗ đứng** cho dữ liệu có cấu trúc. Nó chỉ còn giá trị minh họa.
-- **CBC** vẫn gặp trong hệ thống cũ. Nếu dùng, phải có MAC riêng hoặc dùng biến thể có xác thực, và phải xử lý lỗi padding theo cách không tiết lộ thông tin.
+- **CBC** vẫn gặp trong hệ thống cũ. Nếu dùng, phải có [**MAC**](../01_foundations/mac_hmac.md) riêng hoặc dùng biến thể có xác thực, và phải xử lý lỗi padding theo cách không tiết lộ thông tin.
 - **CTR** biến AES thành stream cipher. Nó nhanh và không cần padding, nhưng phụ thuộc hoàn toàn vào tính duy nhất của nonce.
 
 ---
@@ -93,6 +93,8 @@ So sánh bằng hoặc tính toán trên bản mã không phải bối cảnh ch
 * [Chi tiết thuật toán AES](./aes.md) — cùng thuật toán nhưng ở tầng lõi: khối `128 bit`, ba cỡ khóa, tính xác định và side-channel.
 * [Mã hóa lai](../01_foundations/hybrid_encryption.md) — cùng nguyên tắc chọn mode và tham số cho tầng đối xứng bảo vệ dữ liệu trong mô hình lai.
 * [Các Cipher Level trong CryptDB](../05_encrypted_query/cryptdb_cipher_levels.md) — trường hợp đặc biệt phải chọn cơ chế mã hóa theo phép toán cần chạy trên bản mã.
+* [MAC và HMAC](../01_foundations/mac_hmac.md) — đối chiếu MAC rời với tag tích hợp trong **AEAD**, và lý do hệ thống mới nên chọn AEAD thay vì tự ghép.
+* [SSLv3 và Bước chuyển sang TLS](../04_protocols/ssl_v3_to_tls.md) — đối chiếu mô hình **MAC-then-Encrypt** ở record layer của SSLv3 với **AEAD**.
 
 ---
 [← Back to README](README.md)

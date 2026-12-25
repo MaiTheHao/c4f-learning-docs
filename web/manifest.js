@@ -445,6 +445,12 @@ window.DOCS_MANIFEST = [
     "folder": "release/security/cryptography/01_foundations"
   },
   {
+    "path": "release/security/cryptography/01_foundations/checksum_and_hash.md",
+    "title": "Checksum, Hàm băm và Ranh giới Toàn vẹn Dữ liệu",
+    "category": "release",
+    "folder": "release/security/cryptography/01_foundations"
+  },
+  {
     "path": "release/security/cryptography/01_foundations/cryptographic_sizes.md",
     "title": "Các con số trong mật mã: Kích thước khóa, khối, đầu ra và Mức an toàn",
     "category": "release",
@@ -459,6 +465,12 @@ window.DOCS_MANIFEST = [
   {
     "path": "release/security/cryptography/01_foundations/hybrid_encryption.md",
     "title": "Mã hóa lai: Vì sao hệ thống dùng cả hai họ thuật toán",
+    "category": "release",
+    "folder": "release/security/cryptography/01_foundations"
+  },
+  {
+    "path": "release/security/cryptography/01_foundations/mac_hmac.md",
+    "title": "MAC và HMAC: Xác thực Toàn vẹn bằng Khóa Bí mật",
     "category": "release",
     "folder": "release/security/cryptography/01_foundations"
   },
@@ -501,6 +513,12 @@ window.DOCS_MANIFEST = [
   {
     "path": "release/security/cryptography/04_protocols/post_quantum_transition.md",
     "title": "Mật mã kháng lượng tử: Mối đe dọa và Lộ trình chuyển đổi",
+    "category": "release",
+    "folder": "release/security/cryptography/04_protocols"
+  },
+  {
+    "path": "release/security/cryptography/04_protocols/ssl_v3_to_tls.md",
+    "title": "SSLv3 và Bước chuyển sang TLS",
     "category": "release",
     "folder": "release/security/cryptography/04_protocols"
   },
@@ -1077,6 +1095,12 @@ window.DOCS_MANIFEST = [
   {
     "path": "interesting/historical_breakthroughs/c10k_problem.md",
     "title": "Bài toán C10K & Bước ngoặt I/O Multiplexing",
+    "category": "interesting",
+    "folder": "interesting/historical_breakthroughs"
+  },
+  {
+    "path": "interesting/historical_breakthroughs/cryptography_history.md",
+    "title": "Lịch sử và Bước ngoặt Mật mã",
     "category": "interesting",
     "folder": "interesting/historical_breakthroughs"
   }

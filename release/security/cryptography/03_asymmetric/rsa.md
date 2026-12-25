@@ -182,6 +182,8 @@ Ba lưu ý khi chọn:
 * [Các con số trong mật mã: Kích thước khóa, khối, đầu ra và Mức an toàn](../01_foundations/cryptographic_sizes.md) — cùng chủ đề đọc cỡ modulus RSA và so sánh nó với cỡ khóa đối xứng qua **security strength**.
 * [Các Cipher Level trong CryptDB](../05_encrypted_query/cryptdb_cipher_levels.md) — cùng họ mã hóa bất đối xứng, nơi biến thể **HOM** dựa trên cơ chế số học tương tự RSA.
 * [TLS: Bắt tay, Forward Secrecy và Vai trò của Chứng chỉ](../04_protocols/tls_handshake.md) — nơi RSA chuyển từ mã hóa khóa phiên sang ký xác thực handshake.
+* [Checksum, Hàm băm và Ranh giới Toàn vẹn Dữ liệu](../01_foundations/checksum_and_hash.md) — ứng dụng hash trong **hash-then-sign** và nguồn gốc **non-repudiation** của chữ ký số.
+* [Lịch sử và Bước ngoặt Mật mã](../../../../interesting/historical_breakthroughs/cryptography_history.md) — bối cảnh lịch sử của RSA và tấn công **timing attack** qua kênh phụ.
 
 ---
 [← Back to README](README.md)

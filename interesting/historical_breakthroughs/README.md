@@ -5,6 +5,7 @@ Nhóm tài liệu này tập hợp những bước ngoặt lịch sử của kho
 ## Table of Contents
 
 - [Bài toán C10K và Bước ngoặt I/O Multiplexing](c10k_problem.md)
+- [Lịch sử và Bước ngoặt Mật mã](cryptography_history.md)
 
 ---
 

@@ -40,7 +40,7 @@ Nguyên tắc quan trọng nhất của mật mã hiện đại: **thuật toán
 | Mục tiêu | Encryption thuần có đáp ứng | Cơ chế thực sự cần |
 | :--- | :--- | :--- |
 | **Confidentiality** (không ai đọc được nội dung) | Có | Encryption |
-| **Integrity** (phát hiện dữ liệu bị sửa) | Không | MAC hoặc chế độ **AEAD** |
+| **Integrity** (phát hiện dữ liệu bị sửa) | Không | [**MAC**](./mac_hmac.md) hoặc chế độ **AEAD** |
 | **Authentication** (biết dữ liệu đến từ ai) | Không | MAC, chữ ký số, hoặc chứng chỉ |
 | **Non-repudiation** (không thể phủ nhận đã gửi) | Không | Chữ ký số |
 | **Access Control** (ai được đọc ghi cái gì) | Không | Tầng phân quyền và quản lý khóa |
@@ -179,6 +179,7 @@ Khái niệm mô hình lai ở [Mã hóa lai](./hybrid_encryption.md); luồng b
 * [Mã hóa lai](./hybrid_encryption.md) — cùng mô hình kết hợp hai họ thuật toán, đi sâu vào hai nghĩa của "lai" và nguyên tắc bất đối xứng chỉ chạm vào khóa.
 * [Các con số trong mật mã: Kích thước khóa, khối, đầu ra và Mức an toàn](./cryptographic_sizes.md) — cùng câu hỏi tách bạch kích thước khóa, kích thước khối và độ dài thông điệp, đi từ cách đọc các con số.
 * [Truy vấn trên dữ liệu mã hóa](../05_encrypted_query/cryptdb_cipher_levels.md) — cùng nguyên lý **Trade-off** giữa khả năng dùng dữ liệu và mức độ rò rỉ thông tin.
+* [MAC và HMAC](./mac_hmac.md) — khoảng trống **integrity** và **authentication** mà encryption thuần không tự giải quyết, và cơ chế có khóa lấp khoảng trống đó.
 
 ---
 [← Back to README](README.md)
