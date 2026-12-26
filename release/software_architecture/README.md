@@ -22,7 +22,7 @@ Giới thiệu bức tranh tổng quan về kiến trúc phần mềm qua bốn 
 
 ### 01. Foundations
 
-Cung cấp kiến thức nền tảng trước khi đi sâu vào thiết kế cấu trúc, gồm ba quy luật kiến trúc bất biến và khung đánh giá chất lượng mô-đun thông qua **Cohesion**, **Coupling**, **Connascence** cùng hai quy tắc refactor của Jim Weirich. [Xem chương 01. Foundations](01_foundations/README.md).
+Cung cấp kiến thức nền tảng trước khi đi sâu vào thiết kế cấu trúc, gồm ba quy luật kiến trúc bất biến, khung đánh giá chất lượng mô-đun thông qua **Cohesion**, **Coupling**, **Connascence** cùng hai quy tắc refactor của Jim Weirich, và đặc tả **Architectural Characteristics** với các nhóm đặc tính, trục **Trade-off** cùng cơ chế đo lường. [Xem chương 01. Foundations](01_foundations/README.md).
 
 ---
 

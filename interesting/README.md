@@ -19,6 +19,7 @@ Triết lý ba tầng tri thức của kho tài liệu này:
 3. **Mind-Bending Concepts** (Các khái niệm xoắn não mở rộng biên giới nhận thức).
 4. **Engineering Curiosities** (Những điều tò mò, kỳ quặc trong thế giới kỹ thuật).
 5. **Unconventional Perspectives** (Góc nhìn phi truyền thống, lối tư duy khác biệt).
+   - [Sức Sống Dai Dẳng của Thuật Ngữ Yêu Cầu Phi Chức Năng](unconventional_perspectives/non_functional_requirements_terminology.md)
 
 ---
 

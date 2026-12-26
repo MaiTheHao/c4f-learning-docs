@@ -25,7 +25,7 @@ Hệ thống hóa ba quy luật nền tảng từ *Fundamentals of Software Arch
 
 ### Architectural Characteristics
 
-Giải thích bản chất và ba tiêu chí nhận diện **`-ilities`**, phân biệt **Explicit**, **Implicit**, **Composite**, gom nhóm đặc tính **Operational** với **Structural**, đồng thời trình bày cách quản trị bằng **Architectural Quantum**, **Fitness Functions** và các trục đánh đổi cốt lõi. [Xem chi tiết bài 03](03_architectural_characteristics.md).
+Giải thích bản chất và ba tiêu chí nhận diện **`-ilities`**, phân biệt **Explicit**, **Implicit**, **Composite**, gom nhóm đặc tính **Operational**, **Structural** với **Cross-Cutting**, đồng thời trình bày cách quản trị bằng **Architectural Quantum**, **Fitness Functions** và các trục **Trade-off** quanh **Least Worst Architecture**. [Xem chi tiết bài 03](03_architectural_characteristics.md).
 
 ---
 [← Back to README](../README.md)
